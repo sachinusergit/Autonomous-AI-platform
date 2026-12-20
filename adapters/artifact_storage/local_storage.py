@@ -22,7 +22,7 @@ class LocalArtifactStorage:
             ) from exc
 
     def _resolve(self, relative_path: str | Path) -> Path:
-        relative = Path(relative_path)
+        relative = Path(os.fspath(relative_path).replace("\\", "/"))
 
         if relative.is_absolute():
             raise StorageError(
