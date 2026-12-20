@@ -1,0 +1,7 @@
+As a user, I want to log in using my email and password.
+
+The system should:
+- Validate the email format.
+- Reject incorrect passwords.
+- Lock the account after 5 consecutive failed attempts.
+- Allow users to log out.

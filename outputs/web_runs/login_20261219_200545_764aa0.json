@@ -1,0 +1,337 @@
+{
+  "flow_name": "login",
+  "success": true,
+  "started_at": "2026-12-19T20:05:45.370701Z",
+  "completed_at": "2026-12-19T20:05:55.822840Z",
+  "duration_ms": 10451,
+  "steps": [
+    {
+      "step_id": 1,
+      "action": "fill",
+      "status": "passed",
+      "duration_ms": 318,
+      "page_url": "https://www.saucedemo.com/",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 2,
+      "action": "fill",
+      "status": "passed",
+      "duration_ms": 50,
+      "page_url": "https://www.saucedemo.com/",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 3,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 110,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 4,
+      "action": "select",
+      "status": "passed",
+      "duration_ms": 313,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 5,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 69,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 6,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 90,
+      "page_url": "https://www.saucedemo.com/inventory-item.html?id=5",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 7,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 80,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 8,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 68,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 9,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 64,
+      "page_url": "https://www.saucedemo.com/cart.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 10,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 91,
+      "page_url": "https://www.saucedemo.com/cart.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 11,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 132,
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 12,
+      "action": "fill",
+      "status": "passed",
+      "duration_ms": 198,
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 13,
+      "action": "fill",
+      "status": "passed",
+      "duration_ms": 96,
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 14,
+      "action": "fill",
+      "status": "passed",
+      "duration_ms": 30,
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 15,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 53,
+      "page_url": "https://www.saucedemo.com/checkout-step-two.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 16,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 83,
+      "page_url": "https://www.saucedemo.com/checkout-step-two.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 17,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 50,
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 18,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 70,
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 19,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 45,
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 20,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 49,
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 21,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 59,
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 22,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 842,
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 23,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 66,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 24,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 877,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 25,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 62,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 26,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 937,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 27,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 52,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 28,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 104,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 29,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 48,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 30,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 45,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 31,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 48,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 32,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 53,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 33,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 46,
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 34,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 1000,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 35,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 114,
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 36,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 923,
+      "page_url": "https://www.saucedemo.com/",
+      "error": null,
+      "screenshot": null
+    }
+  ],
+  "final_url": "https://www.saucedemo.com/",
+  "final_title": "Swag Labs",
+  "error": null,
+  "screenshot": null
+}

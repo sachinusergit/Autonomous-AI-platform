@@ -1,0 +1,186 @@
+[
+    {
+        "id": "TC_FEATURE_001",
+        "title": "Verify that users can select and upload files",
+        "type": "positive",
+        "priority": "High",
+        "preconditions": [
+            "The application is running and accessible."
+        ],
+        "steps": [
+            "Open the application.",
+            "Navigate to the file upload section.",
+            "Click on the 'Select files' button."
+        ],
+        "test_data": {
+            "input": "Select a file from the file explorer."
+        },
+        "expected_result": "The selected file should be displayed in the file upload area.",
+        "requirement_ids": [
+            "User can select and upload files"
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_002",
+        "title": "Verify that files are processed after selection",
+        "type": "positive",
+        "priority": "Medium",
+        "preconditions": [
+            "A file is selected and the 'Select files' button is clicked."
+        ],
+        "steps": [
+            "Click on the 'Upload' button.",
+            "Wait for the file processing to complete.",
+            "Check if the file is processed successfully."
+        ],
+        "test_data": {
+            "input": "Select a valid file."
+        },
+        "expected_result": "The file should be processed without errors.",
+        "requirement_ids": [
+            "Files are processed after selection"
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_003",
+        "title": "Verify that users receive confirmation after successful uploads",
+        "type": "positive",
+        "priority": "High",
+        "preconditions": [
+            "A file is selected and the 'Upload' button is clicked."
+        ],
+        "steps": [
+            "Click on the 'Upload' button.",
+            "Wait for the file processing to complete.",
+            "Check if a confirmation message is displayed."
+        ],
+        "test_data": {
+            "input": "Select a valid file."
+        },
+        "expected_result": "A confirmation message should be displayed indicating successful upload.",
+        "requirement_ids": [
+            "User receives confirmation after successful uploads"
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_004",
+        "title": "Verify that users receive appropriate feedback on upload failures",
+        "type": "negative",
+        "priority": "Medium",
+        "preconditions": [
+            "A file is selected and the 'Upload' button is clicked."
+        ],
+        "steps": [
+            "Click on the 'Upload' button.",
+            "Wait for the file processing to complete.",
+            "Check if an error message is displayed."
+        ],
+        "test_data": {
+            "input": "Select an invalid file format."
+        },
+        "expected_result": "An error message should be displayed indicating the file format is not supported.",
+        "requirement_ids": [
+            "Display appropriate feedback when an upload fails"
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_005",
+        "title": "Verify that the system handles multiple file uploads",
+        "type": "positive",
+        "priority": "Medium",
+        "preconditions": [
+            "The application is running and accessible."
+        ],
+        "steps": [
+            "Open the application.",
+            "Navigate to the file upload section.",
+            "Click on the 'Select files' button.",
+            "Select multiple files from the file explorer.",
+            "Click on the 'Upload' button."
+        ],
+        "test_data": {
+            "input": "Select multiple valid files."
+        },
+        "expected_result": "All selected files should be processed without errors.",
+        "requirement_ids": [
+            "Multiple-file upload limits are not specified. These should be defined in the future."
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_006",
+        "title": "Verify that the system handles large files",
+        "type": "positive",
+        "priority": "Medium",
+        "preconditions": [
+            "The application is running and accessible."
+        ],
+        "steps": [
+            "Open the application.",
+            "Navigate to the file upload section.",
+            "Click on the 'Select files' button.",
+            "Select a large file from the file explorer.",
+            "Click on the 'Upload' button."
+        ],
+        "test_data": {
+            "input": "Select a large file."
+        },
+        "expected_result": "The file should be processed without errors.",
+        "requirement_ids": [
+            "Maximum file size is not specified. These should be defined in the future."
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_007",
+        "title": "Verify that the system handles unsupported file formats",
+        "type": "negative",
+        "priority": "Medium",
+        "preconditions": [
+            "The application is running and accessible."
+        ],
+        "steps": [
+            "Open the application.",
+            "Navigate to the file upload section.",
+            "Click on the 'Select files' button.",
+            "Select an unsupported file format from the file explorer.",
+            "Click on the 'Upload' button."
+        ],
+        "test_data": {
+            "input": "Select an unsupported file format."
+        },
+        "expected_result": "An error message should be displayed indicating the file format is not supported.",
+        "requirement_ids": [
+            "Unsupported file formats are not specified. These should be defined in the future."
+        ],
+        "assumptions": []
+    },
+    {
+        "id": "TC_FEATURE_008",
+        "title": "Verify that the system handles invalid file paths",
+        "type": "negative",
+        "priority": "Medium",
+        "preconditions": [
+            "The application is running and accessible."
+        ],
+        "steps": [
+            "Open the application.",
+            "Navigate to the file upload section.",
+            "Click on the 'Select files' button.",
+            "Select an invalid file path from the file explorer.",
+            "Click on the 'Upload' button."
+        ],
+        "test_data": {
+            "input": "Select an invalid file path."
+        },
+        "expected_result": "An error message should be displayed indicating the file path is invalid.",
+        "requirement_ids": [
+            "Unsupported file formats are not specified. These should be defined in the future."
+        ],
+        "assumptions": []
+    }
+]

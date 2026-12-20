@@ -1,0 +1,11 @@
+langgraph
+langchain
+langchain-core
+langchain-ollama
+python-dotenv
+pydantic
+fastapi
+uvicorn[standard]
+pytest
+httpx
+playwright==1.65.2

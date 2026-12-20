@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "name": "amazon",
+  "start_url": "https://www.amazon.in/",
+  "steps": [
+    {
+      "step_id": 1,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#nav-hamburger-menu"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/",
+      "page_url": "https://www.amazon.in/",
+      "label": "Open All Categories Menu",
+      "description": "Click 'Open All Categories Menu'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 2,
+      "action": "click",
+      "selector": {
+        "kind": "role",
+        "role": "button",
+        "name": "TV, Appliances, Electronics"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/",
+      "page_url": "https://www.amazon.in/",
+      "label": "TV, Appliances, Electronics",
+      "description": "Click 'TV, Appliances, Electronics'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 3,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "div.hmenu.hmenu-visible a.hmenu-item[href*='node=1388921031'] >> nth=1"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/",
+      "page_url": "https://www.amazon.in/",
+      "label": "Headphones",
+      "description": "Click visible hit-testable 'Headphones' menu link",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 4,
+      "action": "click",
+      "selector": {
+        "kind": "text",
+        "value": "Mobiles & Accessories"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/gp/browse.html",
+      "page_url": "https://www.amazon.in/gp/browse.html?node=1388921031&ref_=nav_em_sbc_tvelec_headphones_0_2_9_4",
+      "label": "Mobiles & Accessories",
+      "description": "Click 'Mobiles & Accessories'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 5,
+      "action": "click",
+      "selector": {
+        "kind": "text",
+        "value": "₹10,000 - ₹20,000"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/b/",
+      "page_url": "https://www.amazon.in/b/?_encoding=UTF8&node=1389401031&ref_=sv_top_elec_mega_1",
+      "label": "₹10,000 - ₹20,000",
+      "description": "Click '₹10,000 - ₹20,000'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 6,
+      "action": "navigate",
+      "selector": null,
+      "value": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/s",
+      "page_url": "https://www.amazon.in/s?rh=n%3A1389401031%2Cp_36%3A1000000-2000000",
+      "label": "Open recorded product page",
+      "description": "Open the recorded UNIQSHINE product page (ASIN B0HT5ZGP8X); the rotating sponsored card is no longer in the filtered results.",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 7,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#a-autoid-0-announce > span:nth-of-type(2)"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "label": "1",
+      "description": "Click '1'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 8,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#quantity_3"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "label": "4",
+      "description": "Click '4'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 9,
+      "action": "click",
+      "selector": {
+        "kind": "role",
+        "role": "button",
+        "name": "Materials & Care"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "label": "Materials & Care",
+      "description": "Click 'Materials & Care'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 10,
+      "action": "click",
+      "selector": {
+        "kind": "role",
+        "role": "button",
+        "name": "Style"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "label": "Style",
+      "description": "Click 'Style'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 11,
+      "action": "click",
+      "selector": {
+        "kind": "role",
+        "role": "button",
+        "name": "Features & Specs"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "label": "Features & Specs",
+      "description": "Click 'Features & Specs'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 12,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#buy-now-button"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+      "label": "Buy Now",
+      "description": "Click 'Buy Now'",
+      "wait_ms": 0
+    }
+  ],
+  "recorded_at": "2026-12-19T21:02:57.167272Z",
+  "final_url": "https://www.amazon.in/ap/signin",
+  "final_path": "/ap/signin",
+  "final_title": "Sign in",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  }
+}

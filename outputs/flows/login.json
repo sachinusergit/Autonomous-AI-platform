@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "name": "login",
+  "start_url": "https://www.saucedemo.com/",
+  "steps": [
+    {
+      "step_id": 1,
+      "action": "fill",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"username\"]"
+      },
+      "value": "standard_user",
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/",
+      "page_url": "https://www.saucedemo.com/",
+      "label": "Username",
+      "description": "Fill 'Username' with 'standard_user'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 2,
+      "action": "fill",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"password\"]"
+      },
+      "value": "",
+      "option_label": null,
+      "secret": "password",
+      "key": null,
+      "page_path": "/",
+      "page_url": "https://www.saucedemo.com/",
+      "label": "Password",
+      "description": "Fill 'Password' with <password>",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 3,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"login-button\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/",
+      "page_url": "https://www.saucedemo.com/",
+      "label": "Login",
+      "description": "Click 'Login'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 4,
+      "action": "select",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"product-sort-container\"]"
+      },
+      "value": "lohi",
+      "option_label": "Price (low to high)",
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "Sort products",
+      "description": "Select 'lohi' in 'Sort products'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 5,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"add-to-cart-sauce-labs-fleece-jacket\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "Add to cart",
+      "description": "Click 'Add to cart'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 6,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"item-5-title-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "View details for Sauce Labs Fleece Jacket",
+      "description": "Click 'View details for Sauce Labs Fleece Jacket'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 7,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"back-to-products\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory-item.html",
+      "page_url": "https://www.saucedemo.com/inventory-item.html?id=5",
+      "label": "Back to products",
+      "description": "Click 'Back to products'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 8,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"add-to-cart-test.allthethings()-t-shirt-(red)\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "Add to cart",
+      "description": "Click 'Add to cart'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 9,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"shopping-cart-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "Cart, 2 items",
+      "description": "Click 'Cart, 2 items'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 10,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#cart_contents_container > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1)"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/cart.html",
+      "page_url": "https://www.saucedemo.com/cart.html",
+      "label": "1",
+      "description": "Click '1'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 11,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"checkout\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/cart.html",
+      "page_url": "https://www.saucedemo.com/cart.html",
+      "label": "Checkout",
+      "description": "Click 'Checkout'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 12,
+      "action": "fill",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"firstName\"]"
+      },
+      "value": "sachin",
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-step-one.html",
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "label": "First Name",
+      "description": "Fill 'First Name' with 'sachin'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 13,
+      "action": "fill",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"lastName\"]"
+      },
+      "value": "kumar",
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-step-one.html",
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "label": "Last Name",
+      "description": "Fill 'Last Name' with 'kumar'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 14,
+      "action": "fill",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"postalCode\"]"
+      },
+      "value": "800056",
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-step-one.html",
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "label": "Zip/Postal Code",
+      "description": "Fill 'Zip/Postal Code' with '800056'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 15,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"continue\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-step-one.html",
+      "page_url": "https://www.saucedemo.com/checkout-step-one.html",
+      "label": "Continue",
+      "description": "Click 'Continue'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 16,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"item-quantity\"] >> nth=0"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-step-two.html",
+      "page_url": "https://www.saucedemo.com/checkout-step-two.html",
+      "label": "1",
+      "description": "Click '1'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 17,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"finish\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-step-two.html",
+      "page_url": "https://www.saucedemo.com/checkout-step-two.html",
+      "label": "Finish",
+      "description": "Click 'Finish'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 18,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"generate-pdf-order\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-complete.html",
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "label": "Generate PDF order",
+      "description": "Click 'Generate PDF order'",
+      "wait_ms": 3500
+    },
+    {
+      "step_id": 19,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"generate-pdf-order\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-complete.html",
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "label": "Generate PDF order",
+      "description": "Click 'Generate PDF order'",
+      "wait_ms": 800
+    },
+    {
+      "step_id": 20,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"checkout-complete-container\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-complete.html",
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "label": "",
+      "description": "Click '[data-test=\"checkout-complete-container\"]'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 21,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#react-burger-menu-btn"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-complete.html",
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "label": "Open Menu",
+      "description": "Click 'Open Menu'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 22,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-sidebar-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-complete.html",
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "label": "Dynamic Catalog",
+      "description": "Click 'Dynamic Catalog'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 23,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-spinner-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/checkout-complete.html",
+      "page_url": "https://www.saucedemo.com/checkout-complete.html",
+      "label": "Spinner",
+      "description": "Click 'Spinner'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 24,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"spinner-item-1-name\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-spinner.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "label": "Sauce Labs Bolt T-Shirt",
+      "description": "Click 'Sauce Labs Bolt T-Shirt'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 25,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#react-burger-menu-btn"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-spinner.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "label": "Open Menu",
+      "description": "Click 'Open Menu'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 26,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-sidebar-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-spinner.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "label": "Dynamic Catalog",
+      "description": "Click 'Dynamic Catalog'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 27,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-slider-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-spinner.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-spinner.html",
+      "label": "Slider",
+      "description": "Click 'Slider'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 28,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-slider-item-img\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "Sauce Labs Bike Light",
+      "description": "Click 'Sauce Labs Bike Light'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 29,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-slider-item-img\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "Sauce Labs Onesie",
+      "description": "Click 'Sauce Labs Onesie'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 30,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-slider-item-img\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "Sauce Labs Onesie",
+      "description": "Click 'Sauce Labs Onesie'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 31,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-slider-item-img\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "Test.allTheThings() T-Shirt (Red)",
+      "description": "Click 'Test.allTheThings() T-Shirt (Red)'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 32,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"dynamic-catalog-slider-item-img\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "Sauce Labs Backpack",
+      "description": "Click 'Sauce Labs Backpack'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 33,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#react-burger-menu-btn"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "Open Menu",
+      "description": "Click 'Open Menu'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 34,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"inventory-sidebar-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/dynamic-catalog-slider.html",
+      "page_url": "https://www.saucedemo.com/dynamic-catalog-slider.html",
+      "label": "All Items",
+      "description": "Click 'All Items'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 35,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "#react-burger-menu-btn"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "Open Menu",
+      "description": "Click 'Open Menu'",
+      "wait_ms": 0
+    },
+    {
+      "step_id": 36,
+      "action": "click",
+      "selector": {
+        "kind": "css",
+        "value": "[data-test=\"logout-sidebar-link\"]"
+      },
+      "value": null,
+      "option_label": null,
+      "secret": null,
+      "key": null,
+      "page_path": "/inventory.html",
+      "page_url": "https://www.saucedemo.com/inventory.html",
+      "label": "Logout",
+      "description": "Click 'Logout'",
+      "wait_ms": 0
+    }
+  ],
+  "recorded_at": "2026-12-19T19:56:46.247416Z",
+  "final_url": "https://www.saucedemo.com/",
+  "final_path": "/",
+  "final_title": "Swag Labs",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "run_id": "8ff8ef3a4c5944cd827e40cdd7ff61b4",
+  "feature": "login",
+  "status": "completed",
+  "requirement": "\n    Feature: User Login\n\n    As a user, I want to log in using my email and password.\n\n    The system should:\n    - Validate the email format.\n    - Reject incorrect passwords.\n    - Lock the account after 5 consecutive failed attempts.\n    - Allow users to log out.\n    ",
+  "model_name": "qwen2.5-coder:3b",
+  "created_at": "2026-12-19T18:22:05.632245Z",
+  "completed_at": "2026-12-19T18:30:59.226105Z",
+  "requirement_analysis": {
+    "summary": "User Login Feature",
+    "functional_requirements": [
+      "User can log in using their email and password",
+      "System validates email format",
+      "System rejects incorrect passwords",
+      "System locks account after 5 consecutive failed attempts",
+      "User can log out"
+    ],
+    "acceptance_criteria": [
+      "Given a valid email and password, when a user attempts to log in, the system should authenticate the user and allow them to access the application",
+      "Given an invalid email format, when a user attempts to log in, the system should display an error message indicating the email format is incorrect",
+      "Given an incorrect password, when a user attempts to log in, the system should display an error message indicating the password is incorrect",
+      "Given 5 consecutive failed attempts, when a user attempts to log in, the system should lock the account and display an error message indicating the account is locked",
+      "Given a valid email and password, when a user logs out, the system should clear the user's session and log them out of the application"
+    ],
+    "ambiguities": [],
+    "risks": [
+      "Email format validation may not cover all edge cases",
+      "Incorrect password rejection may not be accurate",
+      "Account locking may not be implemented correctly",
+      "Session management may not be robust"
+    ]
+  },
+  "test_cases": {
+    "positive": [
+      {
+        "id": "TC_POSITIVE_001",
+        "title": "Verify User can log in using valid email and password",
+        "type": "positive",
+        "priority": "High",
+        "preconditions": [
+          "User has an active account with valid email and password"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter a valid email address",
+          "Enter a valid password",
+          "Click the login button"
+        ],
+        "test_data": {
+          "email": "test@example.com",
+          "password": "password123"
+        },
+        "expected_result": "User is logged in successfully and redirected to the home page",
+        "requirement_ids": [
+          "REQ_001",
+          "REQ_002",
+          "REQ_003"
+        ],
+        "assumptions": []
+      },
+      {
+        "id": "TC_POSITIVE_002",
+        "title": "Verify User can log in using valid email and password after account lock",
+        "type": "positive",
+        "priority": "High",
+        "preconditions": [
+          "User has an account that has been locked after 5 failed attempts"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter a valid email address",
+          "Enter a valid password",
+          "Click the login button",
+          "Repeat the login process 5 times with incorrect passwords",
+          "Attempt to log in again with a valid email and password",
+          "User is logged in successfully and redirected to the home page"
+        ],
+        "test_data": {
+          "email": "test@example.com",
+          "password": "wrongpassword"
+        },
+        "expected_result": "User is logged in successfully and redirected to the home page",
+        "requirement_ids": [
+          "REQ_001",
+          "REQ_002",
+          "REQ_003",
+          "REQ_004"
+        ],
+        "assumptions": []
+      }
+    ],
+    "negative": [
+      {
+        "id": "TC_NEGATIVE_001",
+        "title": "Verify User can log in using an invalid email format",
+        "type": "negative",
+        "priority": "High",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Attempt to log in with an email that does not match the required format",
+          "Enter an email with a missing '@' symbol",
+          "Submit the login form"
+        ],
+        "test_data": {
+          "email": "invalidemail.com",
+          "password": "validpassword"
+        },
+        "expected_result": "The system should display an error message indicating that the email format is incorrect",
+        "requirement_ids": [
+          "REQ_002"
+        ],
+        "assumptions": []
+      },
+      {
+        "id": "TC_NEGATIVE_002",
+        "title": "Verify User can log in with an incorrect password",
+        "type": "negative",
+        "priority": "Medium",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Attempt to log in with a valid email and an incorrect password",
+          "Enter a valid email",
+          "Enter an incorrect password",
+          "Submit the login form"
+        ],
+        "test_data": {
+          "email": "validemail@example.com",
+          "password": "wrongpassword"
+        },
+        "expected_result": "The system should display an error message indicating that the password is incorrect",
+        "requirement_ids": [
+          "REQ_003"
+        ],
+        "assumptions": []
+      }
+    ],
+    "boundary": [
+      {
+        "id": "TC_BOUNDARY_001",
+        "title": "Verify User can log in with a valid email and password",
+        "type": "boundary",
+        "priority": "High",
+        "preconditions": [
+          "User has an account with a valid email and password"
+        ],
+        "steps": [
+          "Attempt to log in with the valid email and password",
+          "Verify that the login is successful and the user is redirected to the dashboard",
+          "Verify that the user's session is maintained"
+        ],
+        "test_data": {
+          "email": "valid@example.com",
+          "password": "ValidPassword123"
+        },
+        "expected_result": "The user is logged in successfully and redirected to the dashboard",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      },
+      {
+        "id": "TC_BOUNDARY_002",
+        "title": "Verify User cannot log in with an invalid email format",
+        "type": "boundary",
+        "priority": "High",
+        "preconditions": [
+          "User has an account with a valid email and password"
+        ],
+        "steps": [
+          "Attempt to log in with an invalid email format (e.g., missing '@' symbol)",
+          "Verify that the login fails and an error message indicating an invalid email format is displayed",
+          "Verify that the user's session is not maintained"
+        ],
+        "test_data": {
+          "email": "invalidemail.com",
+          "password": "ValidPassword123"
+        },
+        "expected_result": "The login fails and an error message indicating an invalid email format is displayed",
+        "requirement_ids": [
+          "REQ_002"
+        ],
+        "assumptions": []
+      }
+    ],
+    "security": [
+      {
+        "id": "TC_SECURITY_001",
+        "title": "Verify Authentication: Attempt to log in with a valid email and password",
+        "type": "security",
+        "priority": "High",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Attempt to log in with a valid email and password",
+          "Observe if the user is successfully logged in and redirected to the application",
+          "Verify that the user's session is active"
+        ],
+        "test_data": {
+          "email": "valid@example.com",
+          "password": "securepassword123"
+        },
+        "expected_result": "User is successfully logged in and redirected to the application, and their session is active",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      },
+      {
+        "id": "TC_SECURITY_002",
+        "title": "Verify Authorization: Attempt to log in with a valid email and password from a different user",
+        "type": "security",
+        "priority": "Medium",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Attempt to log in with a valid email and password from a different user",
+          "Observe if the user is successfully logged in and redirected to the application",
+          "Verify that the user's session is active"
+        ],
+        "test_data": {
+          "email": "differentuser@example.com",
+          "password": "securepassword123"
+        },
+        "expected_result": "User is successfully logged in and redirected to the application, and their session is active",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      }
+    ],
+    "edge_case": [
+      {
+        "id": "TC_EDGE_001",
+        "title": "Verify User can log in with an empty email field",
+        "type": "edge_case",
+        "priority": "High",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter an empty email field",
+          "Enter a valid password",
+          "Click the login button"
+        ],
+        "test_data": {
+          "email": "",
+          "password": "valid_password"
+        },
+        "expected_result": "The system should display an error message indicating that the email field is required",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      },
+      {
+        "id": "TC_EDGE_002",
+        "title": "Verify User can log in with an empty password field",
+        "type": "edge_case",
+        "priority": "High",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter a valid email",
+          "Enter an empty password field",
+          "Click the login button"
+        ],
+        "test_data": {
+          "email": "valid_email@example.com",
+          "password": ""
+        },
+        "expected_result": "The system should display an error message indicating that the password field is required",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      }
+    ]
+  },
+  "defects": [],
+  "report": "# QA Test Case Report: login\n\n- **Run ID:** 8ff8ef3a4c5944cd827e40cdd7ff61b4\n- **Feature:** login\n- **Generated at:** 2026-12-19T18:30:59.226105+00:00\n- **Model:** qwen2.5-coder:3b\n- **Total test cases:** 10\n\n## Category Summary\n\n| Category | Count |\n| --- | ---: |\n| Positive | 2 |\n| Negative | 2 |\n| Boundary | 2 |\n| Security | 2 |\n| Edge Cases | 2 |\n| **Total** | **10** |\n\n## Requirement Analysis\n\n### Summary\n\nUser Login Feature\n\n### Functional Requirements\n\n- User can log in using their email and password\n- System validates email format\n- System rejects incorrect passwords\n- System locks account after 5 consecutive failed attempts\n- User can log out\n\n### Acceptance Criteria\n\n- Given a valid email and password, when a user attempts to log in, the system should authenticate the user and allow them to access the application\n- Given an invalid email format, when a user attempts to log in, the system should display an error message indicating the email format is incorrect\n- Given an incorrect password, when a user attempts to log in, the system should display an error message indicating the password is incorrect\n- Given 5 consecutive failed attempts, when a user attempts to log in, the system should lock the account and display an error message indicating the account is locked\n- Given a valid email and password, when a user logs out, the system should clear the user's session and log them out of the application\n\n### Ambiguities\n\n\n### Risks\n\n- Email format validation may not cover all edge cases\n- Incorrect password rejection may not be accurate\n- Account locking may not be implemented correctly\n- Session management may not be robust\n\n## Test Cases\n\n### Positive (2)\n\n#### TC_POSITIVE_001 - Verify User can log in using valid email and password\n\n- **Priority:** High\n- **Type:** positive\n- **Requirement IDs:** REQ_001, REQ_002, REQ_003\n- **Preconditions:**\n  - User has an active account with valid email and password\n- **Steps:**\n  1. Open the login page\n  2. Enter a valid email address\n  3. Enter a valid password\n  4. Click the login button\n- **Test Data:** `{\"email\": \"test@example.com\", \"password\": \"password123\"}`\n- **Expected Result:** User is logged in successfully and redirected to the home page\n\n#### TC_POSITIVE_002 - Verify User can log in using valid email and password after account lock\n\n- **Priority:** High\n- **Type:** positive\n- **Requirement IDs:** REQ_001, REQ_002, REQ_003, REQ_004\n- **Preconditions:**\n  - User has an account that has been locked after 5 failed attempts\n- **Steps:**\n  1. Open the login page\n  2. Enter a valid email address\n  3. Enter a valid password\n  4. Click the login button\n  5. Repeat the login process 5 times with incorrect passwords\n  6. Attempt to log in again with a valid email and password\n  7. User is logged in successfully and redirected to the home page\n- **Test Data:** `{\"email\": \"test@example.com\", \"password\": \"wrongpassword\"}`\n- **Expected Result:** User is logged in successfully and redirected to the home page\n\n### Negative (2)\n\n#### TC_NEGATIVE_001 - Verify User can log in using an invalid email format\n\n- **Priority:** High\n- **Type:** negative\n- **Requirement IDs:** REQ_002\n- **Preconditions:**\n  - User is logged out\n- **Steps:**\n  1. Attempt to log in with an email that does not match the required format\n  2. Enter an email with a missing '@' symbol\n  3. Submit the login form\n- **Test Data:** `{\"email\": \"invalidemail.com\", \"password\": \"validpassword\"}`\n- **Expected Result:** The system should display an error message indicating that the email format is incorrect\n\n#### TC_NEGATIVE_002 - Verify User can log in with an incorrect password\n\n- **Priority:** Medium\n- **Type:** negative\n- **Requirement IDs:** REQ_003\n- **Preconditions:**\n  - User is logged out\n- **Steps:**\n  1. Attempt to log in with a valid email and an incorrect password\n  2. Enter a valid email\n  3. Enter an incorrect password\n  4. Submit the login form\n- **Test Data:** `{\"email\": \"validemail@example.com\", \"password\": \"wrongpassword\"}`\n- **Expected Result:** The system should display an error message indicating that the password is incorrect\n\n### Boundary (2)\n\n#### TC_BOUNDARY_001 - Verify User can log in with a valid email and password\n\n- **Priority:** High\n- **Type:** boundary\n- **Requirement IDs:** REQ_001\n- **Preconditions:**\n  - User has an account with a valid email and password\n- **Steps:**\n  1. Attempt to log in with the valid email and password\n  2. Verify that the login is successful and the user is redirected to the dashboard\n  3. Verify that the user's session is maintained\n- **Test Data:** `{\"email\": \"valid@example.com\", \"password\": \"ValidPassword123\"}`\n- **Expected Result:** The user is logged in successfully and redirected to the dashboard\n\n#### TC_BOUNDARY_002 - Verify User cannot log in with an invalid email format\n\n- **Priority:** High\n- **Type:** boundary\n- **Requirement IDs:** REQ_002\n- **Preconditions:**\n  - User has an account with a valid email and password\n- **Steps:**\n  1. Attempt to log in with an invalid email format (e.g., missing '@' symbol)\n  2. Verify that the login fails and an error message indicating an invalid email format is displayed\n  3. Verify that the user's session is not maintained\n- **Test Data:** `{\"email\": \"invalidemail.com\", \"password\": \"ValidPassword123\"}`\n- **Expected Result:** The login fails and an error message indicating an invalid email format is displayed\n\n### Security (2)\n\n#### TC_SECURITY_001 - Verify Authentication: Attempt to log in with a valid email and password\n\n- **Priority:** High\n- **Type:** security\n- **Requirement IDs:** REQ_001\n- **Preconditions:**\n  - User is logged out\n- **Steps:**\n  1. Attempt to log in with a valid email and password\n  2. Observe if the user is successfully logged in and redirected to the application\n  3. Verify that the user's session is active\n- **Test Data:** `{\"email\": \"valid@example.com\", \"password\": \"securepassword123\"}`\n- **Expected Result:** User is successfully logged in and redirected to the application, and their session is active\n\n#### TC_SECURITY_002 - Verify Authorization: Attempt to log in with a valid email and password from a different user\n\n- **Priority:** Medium\n- **Type:** security\n- **Requirement IDs:** REQ_001\n- **Preconditions:**\n  - User is logged out\n- **Steps:**\n  1. Attempt to log in with a valid email and password from a different user\n  2. Observe if the user is successfully logged in and redirected to the application\n  3. Verify that the user's session is active\n- **Test Data:** `{\"email\": \"differentuser@example.com\", \"password\": \"securepassword123\"}`\n- **Expected Result:** User is successfully logged in and redirected to the application, and their session is active\n\n### Edge Cases (2)\n\n#### TC_EDGE_001 - Verify User can log in with an empty email field\n\n- **Priority:** High\n- **Type:** edge_case\n- **Requirement IDs:** REQ_001\n- **Preconditions:**\n  - User is logged out\n- **Steps:**\n  1. Open the login page\n  2. Enter an empty email field\n  3. Enter a valid password\n  4. Click the login button\n- **Test Data:** `{\"email\": \"\", \"password\": \"valid_password\"}`\n- **Expected Result:** The system should display an error message indicating that the email field is required\n\n#### TC_EDGE_002 - Verify User can log in with an empty password field\n\n- **Priority:** High\n- **Type:** edge_case\n- **Requirement IDs:** REQ_001\n- **Preconditions:**\n  - User is logged out\n- **Steps:**\n  1. Open the login page\n  2. Enter a valid email\n  3. Enter an empty password field\n  4. Click the login button\n- **Test Data:** `{\"email\": \"valid_email@example.com\", \"password\": \"\"}`\n- **Expected Result:** The system should display an error message indicating that the password field is required\n\n## Traceability Matrix\n\n- **Requirement coverage:** 80.0%\n\n| Requirement ID | Requirement | Test Cases |\n| --- | --- | --- |\n| REQ_001 | User can log in using their email and password | TC_POSITIVE_001, TC_POSITIVE_002, TC_BOUNDARY_001, TC_SECURITY_001, TC_SECURITY_002, TC_EDGE_001, TC_EDGE_002 |\n| REQ_002 | System validates email format | TC_POSITIVE_001, TC_POSITIVE_002, TC_NEGATIVE_001, TC_BOUNDARY_002 |\n| REQ_003 | System rejects incorrect passwords | TC_POSITIVE_001, TC_POSITIVE_002, TC_NEGATIVE_002 |\n| REQ_004 | System locks account after 5 consecutive failed attempts | TC_POSITIVE_002 |\n| REQ_005 | User can log out | none |\n",
+  "errors": []
+}

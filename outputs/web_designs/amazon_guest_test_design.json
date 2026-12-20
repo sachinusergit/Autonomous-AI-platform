@@ -1,0 +1,899 @@
+{
+  "artifact": "amazon_guest_flow_test_design",
+  "flow": "amazon",
+  "requirement_file": "outputs/requirements/amazon_requirement.md",
+  "generated_at": "2026-12-19T21:35:28.425120+00:00",
+  "source_flow_file": "outputs/flows/amazon.json",
+  "source_flow_steps": 12,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "design_notes": [
+    "Derived directly from outputs/requirements/amazon_requirement.md and outputs/flows/amazon.json.",
+    "No expected behavior, selector, message, or total is invented beyond observed evidence; inferred expansion state is labeled in case notes.",
+    "Cases marked design_only=true are not explicit recorded actions or are blocked by authentication dependencies.",
+    "Executable cases use isolated browser contexts; TC-AMZ-014 uses the already-passed headed platform replay as its execution evidence."
+  ],
+  "summary": {
+    "total_cases": 17,
+    "by_category": {
+      "Positive": 13,
+      "Boundary": 1,
+      "Integration": 2,
+      "Security": 1
+    },
+    "by_priority": {
+      "P0": 11,
+      "P1": 6
+    },
+    "executed_candidates": [
+      "TC-AMZ-001",
+      "TC-AMZ-002",
+      "TC-AMZ-003",
+      "TC-AMZ-004",
+      "TC-AMZ-005",
+      "TC-AMZ-006",
+      "TC-AMZ-007",
+      "TC-AMZ-008",
+      "TC-AMZ-009",
+      "TC-AMZ-010",
+      "TC-AMZ-011",
+      "TC-AMZ-012",
+      "TC-AMZ-013",
+      "TC-AMZ-014"
+    ],
+    "blocked_or_design_only": [
+      "TC-AMZ-009",
+      "TC-AMZ-015",
+      "TC-AMZ-016",
+      "TC-AMZ-017"
+    ],
+    "design_only_count": 4,
+    "blocked_count": 3
+  },
+  "modules": [
+    {
+      "module": "Category Navigation",
+      "requirement_ids": [
+        "REQ-AMZ-001",
+        "REQ-AMZ-002",
+        "REQ-AMZ-003"
+      ],
+      "case_ids": [
+        "TC-AMZ-001",
+        "TC-AMZ-002",
+        "TC-AMZ-003",
+        "TC-AMZ-004"
+      ]
+    },
+    {
+      "module": "Price Filter",
+      "requirement_ids": [
+        "REQ-AMZ-004"
+      ],
+      "case_ids": [
+        "TC-AMZ-005"
+      ]
+    },
+    {
+      "module": "Product Detail",
+      "requirement_ids": [
+        "REQ-AMZ-005"
+      ],
+      "case_ids": [
+        "TC-AMZ-006"
+      ]
+    },
+    {
+      "module": "Quantity",
+      "requirement_ids": [
+        "REQ-AMZ-006"
+      ],
+      "case_ids": [
+        "TC-AMZ-007",
+        "TC-AMZ-008",
+        "TC-AMZ-009",
+        "TC-AMZ-013"
+      ]
+    },
+    {
+      "module": "Product Information",
+      "requirement_ids": [
+        "REQ-AMZ-007"
+      ],
+      "case_ids": [
+        "TC-AMZ-010",
+        "TC-AMZ-011",
+        "TC-AMZ-012"
+      ]
+    },
+    {
+      "module": "Buy Now / Authentication Gate",
+      "requirement_ids": [
+        "REQ-AMZ-008"
+      ],
+      "case_ids": [
+        "TC-AMZ-013",
+        "TC-AMZ-015",
+        "TC-AMZ-016",
+        "TC-AMZ-017"
+      ]
+    },
+    {
+      "module": "End-to-End Replay",
+      "requirement_ids": [
+        "REQ-AMZ-009"
+      ],
+      "case_ids": [
+        "TC-AMZ-014"
+      ]
+    }
+  ],
+  "requirement_coverage": [
+    {
+      "requirement_id": "REQ-AMZ-001",
+      "summary": "Open All Categories menu from homepage",
+      "case_ids": [
+        "TC-AMZ-001",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-002",
+      "summary": "Expand Electronics and navigate to Headphones landing page",
+      "case_ids": [
+        "TC-AMZ-002",
+        "TC-AMZ-003",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-003",
+      "summary": "Navigate to Mobiles & Accessories category via top navigation",
+      "case_ids": [
+        "TC-AMZ-004",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-004",
+      "summary": "Apply price filter and reach refined results",
+      "case_ids": [
+        "TC-AMZ-005",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-005",
+      "summary": "Open recorded UNIQSHINE product page",
+      "case_ids": [
+        "TC-AMZ-006",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-006",
+      "summary": "Select quantity 4 with consistent state",
+      "case_ids": [
+        "TC-AMZ-007",
+        "TC-AMZ-008",
+        "TC-AMZ-009",
+        "TC-AMZ-013",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-007",
+      "summary": "Click product information expanders",
+      "case_ids": [
+        "TC-AMZ-010",
+        "TC-AMZ-011",
+        "TC-AMZ-012",
+        "TC-AMZ-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-008",
+      "summary": "Buy Now auth gate for guest",
+      "case_ids": [
+        "TC-AMZ-013",
+        "TC-AMZ-014",
+        "TC-AMZ-015",
+        "TC-AMZ-016",
+        "TC-AMZ-017"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AMZ-009",
+      "summary": "Deterministic 12-step headed replay",
+      "case_ids": [
+        "TC-AMZ-014"
+      ]
+    }
+  ],
+  "deduplication_review": "Each case owns a distinct behavior: menu open, submenu expansion, Headphones navigation, category switch, price filter, product open, quantity open, quantity select, quantity bounds, three distinct expanders, Buy Now gate, full replay, and three distinct blocked post-auth behaviors. Assertions shared across cases are at different scope (focused vs E2E).",
+  "test_cases": [
+    {
+      "id": "TC-AMZ-001",
+      "title": "Open All Categories menu from homepage",
+      "module": "Category Navigation",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Fresh signed-out browser context on desktop viewport 1440x900",
+        "Amazon.in homepage loaded at https://www.amazon.in/"
+      ],
+      "test_data": {
+        "start_url": "https://www.amazon.in/"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Open All Categories menu (#nav-hamburger-menu)"
+        }
+      ],
+      "expected_results": [
+        "All Categories side menu opens",
+        "Visible menu exposes button 'TV, Appliances, Electronics'",
+        "URL path remains /"
+      ],
+      "dependencies": [],
+      "flow_steps": [
+        1
+      ],
+      "notes": "Observed duplicate hidden/visible menu markup; only hit-testable menu controls should be used."
+    },
+    {
+      "id": "TC-AMZ-002",
+      "title": "Expand TV, Appliances, Electronics submenu without leaving homepage",
+      "module": "Category Navigation",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Fresh signed-out browser context on desktop viewport 1440x900",
+        "Amazon.in homepage loaded"
+      ],
+      "test_data": {},
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Open All Categories menu"
+        },
+        {
+          "step": 2,
+          "action": "Click",
+          "target": "Visible role=button 'TV, Appliances, Electronics' inside open menu"
+        }
+      ],
+      "expected_results": [
+        "URL path remains /",
+        "Submenu area exposes visible 'Headphones' link to node=1388921031"
+      ],
+      "dependencies": [
+        "TC-AMZ-001"
+      ],
+      "flow_steps": [
+        1,
+        2
+      ],
+      "notes": "TV item renders as an anchor with empty href but exposes role=button."
+    },
+    {
+      "id": "TC-AMZ-003",
+      "title": "Navigate to Headphones landing page from category menu",
+      "module": "Category Navigation",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Fresh signed-out browser context on desktop viewport 1440x900",
+        "Amazon.in homepage loaded"
+      ],
+      "test_data": {
+        "category_node": "1388921031"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Open All Categories menu"
+        },
+        {
+          "step": 2,
+          "action": "Click",
+          "target": "TV, Appliances, Electronics"
+        },
+        {
+          "step": 3,
+          "action": "Click",
+          "target": "Hit-testable Headphones menu link (second duplicate; nth=1)"
+        }
+      ],
+      "expected_results": [
+        "Navigates to /gp/browse.html with query node=1388921031",
+        "Page title contains 'Headphones' (observed title: 'Earphones: Buy Headphones Online with Up to 60% OFF')"
+      ],
+      "dependencies": [
+        "TC-AMZ-002"
+      ],
+      "flow_steps": [
+        1,
+        2,
+        3
+      ],
+      "notes": "Headphones link existed twice with identical bounding box; only the second duplicate passed hit-testing."
+    },
+    {
+      "id": "TC-AMZ-004",
+      "title": "Navigate to Mobiles & Accessories category from top navigation",
+      "module": "Category Navigation",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Headphones landing page loaded at https://www.amazon.in/gp/browse.html?node=1388921031&ref_=nav_em_sbc_tvelec_headphones_0_2_9_4 (direct setup for isolation)"
+      ],
+      "test_data": {
+        "target_node": "1389401031"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Top navigation text 'Mobiles & Accessories'"
+        }
+      ],
+      "expected_results": [
+        "Navigates to /b/ with query node=1389401031",
+        "Page title references mobile phones (observed: 'Buy Mobile Phones Online at Best Prices — Amazon.in Great Indian Summer Sale 2026')"
+      ],
+      "dependencies": [
+        "TC-AMZ-003 (logical)"
+      ],
+      "flow_steps": [
+        4
+      ],
+      "notes": "Isolated execution sets the observed precondition directly; in the recorded flow step 4 follows step 3."
+    },
+    {
+      "id": "TC-AMZ-005",
+      "title": "Apply ₹10,000 - ₹20,000 price filter and reach refined results",
+      "module": "Price Filter",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Mobiles & Accessories category page loaded at https://www.amazon.in/b/?_encoding=UTF8&node=1389401031&ref_=sv_top_elec_mega_1"
+      ],
+      "test_data": {
+        "price_facet": "₹10,000 - ₹20,000",
+        "expected_refinement": "p_36:1000000-2000000"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Scroll price facet into view",
+          "target": "Exact text '₹10,000 - ₹20,000'"
+        },
+        {
+          "step": 2,
+          "action": "Click",
+          "target": "Price facet text"
+        }
+      ],
+      "expected_results": [
+        "Navigates to /s",
+        "Query rh contains n:1389401031 and p_36:1000000-2000000",
+        "At least one search result card is rendered (div[data-component-type='s-search-result'])"
+      ],
+      "dependencies": [
+        "TC-AMZ-004"
+      ],
+      "flow_steps": [
+        5
+      ],
+      "notes": "Facet sat below the 900px viewport fold in the recorded/observed layout and requires scroll-into-view before clicking."
+    },
+    {
+      "id": "TC-AMZ-006",
+      "title": "Open recorded UNIQSHINE product page via canonical ASIN URL",
+      "module": "Product Detail",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Fresh signed-out browser context on desktop viewport 1440x900",
+        "Product URL reachable"
+      ],
+      "test_data": {
+        "product_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+        "asin": "B0HT5ZGP8X"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate",
+          "target": "Recorded canonical product URL (replay repair for rotating sponsored card)"
+        }
+      ],
+      "expected_results": [
+        "URL path contains /dp/B0HT5ZGP8X",
+        "Title contains 'UNIQSHINE Phone Case for Samsung Galaxy Z Fold 8'",
+        "Visible purchase controls include #a-autoid-0-announce and #buy-now-button"
+      ],
+      "dependencies": [
+        "TC-AMZ-005 (logical)"
+      ],
+      "flow_steps": [
+        6
+      ],
+      "notes": "Original step 6 clicked a sponsored result that was absent in later runs; replay uses a deterministic navigate step to the recorded ASIN."
+    },
+    {
+      "id": "TC-AMZ-007",
+      "title": "Open quantity dropdown and expose option 4",
+      "module": "Quantity",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded"
+      ],
+      "test_data": {
+        "initial_quantity": "1",
+        "target_option": "4"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Quantity summary '#a-autoid-0-announce > span:nth-of-type(2)' (label 1)"
+        }
+      ],
+      "expected_results": [
+        "Quantity dropdown opens",
+        "Option #quantity_3 is visible with label '4'",
+        "Dropdown summary reports Quantity:1 while open"
+      ],
+      "dependencies": [
+        "TC-AMZ-006"
+      ],
+      "flow_steps": [
+        7
+      ],
+      "notes": "Observed after click: #quantity_3 count=1 and visible."
+    },
+    {
+      "id": "TC-AMZ-008",
+      "title": "Select quantity 4 and verify UI and native control state",
+      "module": "Quantity",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded"
+      ],
+      "test_data": {
+        "target_quantity": "4"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Quantity summary '1'"
+        },
+        {
+          "step": 2,
+          "action": "Click",
+          "target": "Option #quantity_3 (label 4)"
+        }
+      ],
+      "expected_results": [
+        "Native select #quantity has value '4'",
+        "Visible summary #a-autoid-0-announce reads 'Quantity:4'",
+        "URL remains on product detail page"
+      ],
+      "dependencies": [
+        "TC-AMZ-007"
+      ],
+      "flow_steps": [
+        7,
+        8
+      ],
+      "notes": "Observed selected info: #quantity value 4; #a-autoid-0-announce text 'Quantity:4'."
+    },
+    {
+      "id": "TC-AMZ-009",
+      "title": "Quantity default is 1 and selectable range is 1 through 30",
+      "module": "Quantity",
+      "category": "Boundary",
+      "priority": "P1",
+      "type": "Executable (boundary extension)",
+      "design_only": true,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded"
+      ],
+      "test_data": {
+        "min_quantity": 1,
+        "max_quantity": 30,
+        "default_quantity": 1
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Inspect",
+          "target": "Native #quantity options and initial dropdown summary text"
+        }
+      ],
+      "expected_results": [
+        "Default native value is '1'",
+        "Initial summary reads 'Quantity:1'",
+        "Options values are exactly 1 through 30"
+      ],
+      "dependencies": [
+        "TC-AMZ-006"
+      ],
+      "flow_steps": [
+        7,
+        8
+      ],
+      "notes": "Design-only boundary extension beyond recorded click actions; initial state and 1-30 option range were observed in diagnostics."
+    },
+    {
+      "id": "TC-AMZ-010",
+      "title": "Expand Materials & Care to reveal product material details",
+      "module": "Product Information",
+      "category": "Positive",
+      "priority": "P1",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded"
+      ],
+      "test_data": {
+        "expected_content": [
+          "Enclosure Material",
+          "Leather",
+          "Product Finish Type",
+          "Metallic"
+        ]
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Expander header role=button 'Materials & Care'"
+        },
+        {
+          "step": 2,
+          "action": "Verify",
+          "target": "aria-expanded on header and associated expander content"
+        }
+      ],
+      "expected_results": [
+        "aria-expanded changes from false to true",
+        "Expander content becomes visible and contains Enclosure Material: Leather and Product Finish Type: Metallic"
+      ],
+      "dependencies": [
+        "TC-AMZ-006"
+      ],
+      "flow_steps": [
+        9
+      ],
+      "notes": "Flow recorded the click; expansion/content assertion is an inferred-detail verification grounded in observed HTML."
+    },
+    {
+      "id": "TC-AMZ-011",
+      "title": "Expand Style to reveal color detail",
+      "module": "Product Information",
+      "category": "Positive",
+      "priority": "P1",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded"
+      ],
+      "test_data": {
+        "expected_content": [
+          "Color",
+          "Kevlar -Silver- Black"
+        ]
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Expander header role=button 'Style'"
+        },
+        {
+          "step": 2,
+          "action": "Verify",
+          "target": "aria-expanded on header and associated expander content"
+        }
+      ],
+      "expected_results": [
+        "aria-expanded changes from false to true",
+        "Expander content becomes visible and contains Color: Kevlar -Silver- Black"
+      ],
+      "dependencies": [
+        "TC-AMZ-006"
+      ],
+      "flow_steps": [
+        10
+      ],
+      "notes": "Flow recorded the click; expansion/content assertion is an inferred-detail verification grounded in observed HTML."
+    },
+    {
+      "id": "TC-AMZ-012",
+      "title": "Expand Features & Specs to reveal compatibility and resistance details",
+      "module": "Product Information",
+      "category": "Positive",
+      "priority": "P1",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded"
+      ],
+      "test_data": {
+        "expected_content": [
+          "Compatible Phone Models",
+          "Samsung Galaxy Z-Fold 8",
+          "Water Resistance Level",
+          "Not Water Resistant"
+        ]
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Click",
+          "target": "Expander header role=button 'Features & Specs'"
+        },
+        {
+          "step": 2,
+          "action": "Verify",
+          "target": "aria-expanded on header and associated expander content"
+        }
+      ],
+      "expected_results": [
+        "aria-expanded changes from false to true",
+        "Expander content becomes visible and contains Compatible Phone Models: Samsung Galaxy Z-Fold 8 and Water Resistance Level: Not Water Resistant"
+      ],
+      "dependencies": [
+        "TC-AMZ-006"
+      ],
+      "flow_steps": [
+        11
+      ],
+      "notes": "Flow recorded the click; expansion/content assertion is an inferred-detail verification grounded in observed HTML."
+    },
+    {
+      "id": "TC-AMZ-013",
+      "title": "Guest Buy Now redirects to Sign in with buy-now context preserved",
+      "module": "Buy Now / Authentication Gate",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable",
+      "design_only": false,
+      "preconditions": [
+        "Product detail page for ASIN B0HT5ZGP8X loaded",
+        "Quantity 4 selected via dropdown"
+      ],
+      "test_data": {
+        "asin": "B0HT5ZGP8X",
+        "quantity": "4",
+        "expected_return_path": "/checkout/entry/buynow"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Open quantity dropdown and select '4'"
+        },
+        {
+          "step": 2,
+          "action": "Click",
+          "target": "#buy-now-button (Buy Now)"
+        },
+        {
+          "step": 3,
+          "action": "Verify",
+          "target": "Redirected Sign in page and openid.return_to query context"
+        }
+      ],
+      "expected_results": [
+        "URL path is /ap/signin",
+        "Page title is 'Sign in' and body includes 'Sign in or create account' and 'Enter mobile number or email'",
+        "openid.return_to targets /checkout/entry/buynow with ASIN=B0HT5ZGP8X, quantity=4, isBuyNow=1, items[0.base][asin]=B0HT5ZGP8X, items[0.base][quantity]=4",
+        "No order confirmation is shown (guest is gated at sign-in)"
+      ],
+      "dependencies": [
+        "TC-AMZ-008"
+      ],
+      "flow_steps": [
+        7,
+        8,
+        12
+      ],
+      "notes": "Price is dynamic (observed 3,899.00 INR in redirect params) and is not asserted. Full sign-in URL contains session/CSRF parameters and must not be stored/logged."
+    },
+    {
+      "id": "TC-AMZ-014",
+      "title": "Recorded 12-step Amazon flow replays end-to-end in one headed session",
+      "module": "End-to-End Replay",
+      "category": "Positive",
+      "priority": "P0",
+      "type": "Executable (already executed via platform replay)",
+      "design_only": false,
+      "preconditions": [
+        "Flow file outputs/flows/amazon.json valid",
+        "Headed Chromium available"
+      ],
+      "test_data": {
+        "flow": "amazon"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Run",
+          "target": "python main.py web replay --flow amazon --no-prompt (headed by default)"
+        }
+      ],
+      "expected_results": [
+        "All 12 steps report PASSED in one browser session",
+        "Final path is /ap/signin with title Sign in",
+        "Replay result saved under outputs/web_runs/"
+      ],
+      "dependencies": [
+        "TC-AMZ-001",
+        "TC-AMZ-003",
+        "TC-AMZ-004",
+        "TC-AMZ-005",
+        "TC-AMZ-006",
+        "TC-AMZ-007",
+        "TC-AMZ-008",
+        "TC-AMZ-010",
+        "TC-AMZ-011",
+        "TC-AMZ-012",
+        "TC-AMZ-013"
+      ],
+      "flow_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "notes": "Executed 2026-12-19T21:28:06Z; result outputs/web_runs/amazon_20261219_212806_e0b556.json: PASSED 12/12, 33,443 ms."
+    },
+    {
+      "id": "TC-AMZ-015",
+      "title": "Continue after sign-in to buy-now checkout",
+      "module": "Authentication & Checkout",
+      "category": "Integration",
+      "priority": "P0",
+      "type": "Blocked / Design-only",
+      "design_only": true,
+      "preconditions": [
+        "Reached /ap/signin from Buy Now (TC-AMZ-013)",
+        "Valid dedicated test account credentials available via environment variable or hidden prompt",
+        "OTP or 2FA handling available"
+      ],
+      "test_data": {
+        "asin": "B0HT5ZGP8X",
+        "quantity": "4"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Enter valid test mobile/email on Sign in page",
+          "target": "Sign in form"
+        },
+        {
+          "step": 2,
+          "action": "Continue and complete OTP/2FA if prompted",
+          "target": "Authentication challenge"
+        }
+      ],
+      "expected_results": [
+        "Authentication succeeds",
+        "Browser reaches buy-now checkout context preserving ASIN B0HT5ZGP8X and quantity 4 (post-login behavior not observed; design target)"
+      ],
+      "dependencies": [
+        "TC-AMZ-013",
+        "Test account credentials/OTP"
+      ],
+      "flow_steps": [],
+      "notes": "Blocked: no authenticated test account or OTP is available; post-login behavior was not observed. Never request secrets in chat."
+    },
+    {
+      "id": "TC-AMZ-016",
+      "title": "Complete checkout and reach order confirmation",
+      "module": "Authentication & Checkout",
+      "category": "Integration",
+      "priority": "P1",
+      "type": "Blocked / Design-only",
+      "design_only": true,
+      "preconditions": [
+        "TC-AMZ-015 completed with authenticated session",
+        "Saved delivery address and payment method configured in test account"
+      ],
+      "test_data": {
+        "asin": "B0HT5ZGP8X",
+        "quantity": "4"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Proceed through checkout and payment",
+          "target": "Checkout flow"
+        },
+        {
+          "step": 2,
+          "action": "Place order",
+          "target": "Order placement"
+        }
+      ],
+      "expected_results": [
+        "Order confirmation is displayed and an order identifier is shown (not observed; design target)"
+      ],
+      "dependencies": [
+        "TC-AMZ-015",
+        "Test account address/payment"
+      ],
+      "flow_steps": [],
+      "notes": "Blocked: post-login checkout and order confirmation were not observed; requires account, address, and payment setup."
+    },
+    {
+      "id": "TC-AMZ-017",
+      "title": "Reject invalid sign-in credentials with a visible validation message",
+      "module": "Authentication & Checkout",
+      "category": "Security",
+      "priority": "P1",
+      "type": "Blocked / Design-only",
+      "design_only": true,
+      "preconditions": [
+        "Reached /ap/signin",
+        "Dedicated test account or non-production test identity available"
+      ],
+      "test_data": {
+        "credentials": "invalid test values only; no real secrets"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Enter invalid mobile/email and continue",
+          "target": "Sign in form"
+        }
+      ],
+      "expected_results": [
+        "Sign-in is rejected and no authenticated session is established",
+        "A visible validation/error message is shown; exact message is unobserved (open question) and must be captured before asserting exact text"
+      ],
+      "dependencies": [
+        "TC-AMZ-013",
+        "Test identity"
+      ],
+      "flow_steps": [],
+      "notes": "Blocked/not run: authentication behavior and validation copy were not observed. Do not use real credentials."
+    }
+  ]
+}

@@ -1,0 +1,2914 @@
+{
+  "design_id": "SAUCEDEMO-COMP-001",
+  "title": "SauceDemo Comprehensive Functional Test Design",
+  "version": "1.0",
+  "generated_at": "2026-12-20",
+  "application": {
+    "name": "Swag Labs (SauceDemo)",
+    "url": "https://www.saucedemo.com/",
+    "recorded_flow": "outputs/flows/login.json",
+    "reference_run": "outputs/web_runs/login_20261219_202142_39ac72.json"
+  },
+  "source_requirement": {
+    "title": "Complete SauceDemo e-commerce functional testing requirement",
+    "modules": [
+      "User Authentication (login)",
+      "Product Inventory Management",
+      "Product Sorting",
+      "Shopping Cart Management",
+      "Checkout Process",
+      "Order Overview",
+      "Purchase Completion",
+      "Logout Functionality"
+    ],
+    "categories": [
+      "positive",
+      "negative",
+      "boundary",
+      "integration",
+      "end-to-end"
+    ],
+    "required_fields": [
+      "preconditions",
+      "test_steps",
+      "test_data",
+      "expected_results",
+      "priority",
+      "test_case_ids"
+    ],
+    "additional_requirements": [
+      "Identify dependencies between modules",
+      "Ensure complete functional coverage",
+      "Avoid duplicate test cases"
+    ]
+  },
+  "test_categories": [
+    {
+      "code": "positive",
+      "name": "Positive",
+      "description": "Valid inputs and supported user actions produce the expected successful outcome."
+    },
+    {
+      "code": "negative",
+      "name": "Negative",
+      "description": "Invalid inputs, disallowed actions, or abandoned/guarded paths are rejected or leave state unchanged without corruption."
+    },
+    {
+      "code": "boundary",
+      "name": "Boundary",
+      "description": "Minimum, maximum, empty/last-item, tie, rounding, and edge-value conditions behave correctly."
+    },
+    {
+      "code": "integration",
+      "name": "Integration",
+      "description": "Handoffs and state propagation between two adjacent modules are verified."
+    },
+    {
+      "code": "end_to_end",
+      "name": "End-to-End",
+      "description": "Complete cross-module user journeys verify that all dependent modules work together."
+    }
+  ],
+  "priority_legend": {
+    "Critical": "Core revenue/access path; failure blocks a required module or end-to-end flow.",
+    "High": "Required behavior with meaningful user or data impact.",
+    "Medium": "Important edge, validation, or cross-module behavior.",
+    "Low": "Secondary interaction detail with limited functional impact."
+  },
+  "field_notes": {
+    "flow_steps": "1-based step_id values from outputs/flows/login.json that exercise the same behavior or page path. An empty list means the test case is design-only and is not yet present in the recorded flow. Recorded flow data may differ from a test case's data; use the recorded flow as behavioral evidence and the test data field as the authoritative inputs for this case.",
+    "depends_on_modules": "Other module codes whose output/setup state must exist before the test's own steps can run. Authentication is always established via a fresh login fixture.",
+    "integrates_with": "Other module codes exercised by the test besides its primary module.",
+    "modules_involved": "For end-to-end cases only: canonical modules traversed by the journey."
+  },
+  "assumptions_and_test_data": {
+    "assumptions": [
+      "SauceDemo is reachable at https://www.saucedemo.com/ and uses the public demo accounts shown on its login page.",
+      "Each test case starts in a fresh browser context (clean sessionStorage/cart) unless its steps explicitly test reload, navigation, or session persistence within the same context.",
+      "Cart state persists in sessionStorage within the same tab; shared browser contexts across tests can leak cart items. Always isolate tests.",
+      "All product prices are in USD and every cart line quantity is fixed at 1 in the UI (there is no quantity-edit control).",
+      "Observed tax is 8% of item total rounded to 2 decimal places; totals recorded below were verified live against SauceDemo on 2026-12-20.",
+      "PDF generation and Dynamic Catalog pages exist on the recorded flow but are supplemental to the stated requirement; they are mapped as optional recorded-flow coverage, not as core acceptance criteria.",
+      "Direct navigation to /checkout-complete.html while authenticated renders the confirmation page on SauceDemo; server-side order integrity and payment processing are outside the stated UI requirement."
+    ],
+    "credentials": [
+      {
+        "name": "standard_user",
+        "username": "standard_user",
+        "password": "secret_sauce",
+        "expected": "Valid active user"
+      },
+      {
+        "name": "locked_out_user",
+        "username": "locked_out_user",
+        "password": "secret_sauce",
+        "expected": "Login rejected with locked-out error"
+      }
+    ],
+    "products": [
+      {
+        "name": "Sauce Labs Backpack",
+        "price": "$29.99",
+        "description_non_empty": true,
+        "image_alt": "Sauce Labs Backpack"
+      },
+      {
+        "name": "Sauce Labs Bike Light",
+        "price": "$9.99",
+        "description_non_empty": true,
+        "image_alt": "Sauce Labs Bike Light"
+      },
+      {
+        "name": "Sauce Labs Bolt T-Shirt",
+        "price": "$15.99",
+        "description_non_empty": true,
+        "image_alt": "Sauce Labs Bolt T-Shirt"
+      },
+      {
+        "name": "Sauce Labs Fleece Jacket",
+        "price": "$49.99",
+        "description_non_empty": true,
+        "image_alt": "Sauce Labs Fleece Jacket"
+      },
+      {
+        "name": "Sauce Labs Onesie",
+        "price": "$7.99",
+        "description_non_empty": true,
+        "image_alt": "Sauce Labs Onesie"
+      },
+      {
+        "name": "Test.allTheThings() T-Shirt (Red)",
+        "price": "$15.99",
+        "description_non_empty": true,
+        "image_alt": "Test.allTheThings() T-Shirt (Red)"
+      }
+    ],
+    "sort_options": [
+      {
+        "value": "az",
+        "label": "Name (A to Z)"
+      },
+      {
+        "value": "za",
+        "label": "Name (Z to A)"
+      },
+      {
+        "value": "lohi",
+        "label": "Price (low to high)"
+      },
+      {
+        "value": "hilo",
+        "label": "Price (high to low)"
+      }
+    ],
+    "expected_sort_orders": {
+      "az_names": [
+        "Sauce Labs Backpack",
+        "Sauce Labs Bike Light",
+        "Sauce Labs Bolt T-Shirt",
+        "Sauce Labs Fleece Jacket",
+        "Sauce Labs Onesie",
+        "Test.allTheThings() T-Shirt (Red)"
+      ],
+      "za_names": [
+        "Test.allTheThings() T-Shirt (Red)",
+        "Sauce Labs Onesie",
+        "Sauce Labs Fleece Jacket",
+        "Sauce Labs Bolt T-Shirt",
+        "Sauce Labs Bike Light",
+        "Sauce Labs Backpack"
+      ],
+      "lohi_prices": [
+        "$7.99",
+        "$9.99",
+        "$15.99",
+        "$15.99",
+        "$29.99",
+        "$49.99"
+      ],
+      "lohi_names": [
+        "Sauce Labs Onesie",
+        "Sauce Labs Bike Light",
+        "Sauce Labs Bolt T-Shirt",
+        "Test.allTheThings() T-Shirt (Red)",
+        "Sauce Labs Backpack",
+        "Sauce Labs Fleece Jacket"
+      ],
+      "hilo_prices": [
+        "$49.99",
+        "$29.99",
+        "$15.99",
+        "$15.99",
+        "$9.99",
+        "$7.99"
+      ],
+      "hilo_names": [
+        "Sauce Labs Fleece Jacket",
+        "Sauce Labs Backpack",
+        "Sauce Labs Bolt T-Shirt",
+        "Test.allTheThings() T-Shirt (Red)",
+        "Sauce Labs Bike Light",
+        "Sauce Labs Onesie"
+      ]
+    },
+    "verified_totals": [
+      {
+        "items": [
+          "Sauce Labs Backpack",
+          "Sauce Labs Bike Light"
+        ],
+        "subtotal": "$39.98",
+        "tax": "$3.20",
+        "total": "$43.18"
+      },
+      {
+        "items": [
+          "Sauce Labs Fleece Jacket",
+          "Test.allTheThings() T-Shirt (Red)"
+        ],
+        "subtotal": "$65.98",
+        "tax": "$5.28",
+        "total": "$71.26"
+      },
+      {
+        "items": [
+          "Sauce Labs Backpack"
+        ],
+        "subtotal": "$29.99",
+        "tax": "$2.40",
+        "total": "$32.39"
+      },
+      {
+        "items": [
+          "Sauce Labs Bike Light"
+        ],
+        "subtotal": "$9.99",
+        "tax": "$0.80",
+        "total": "$10.79"
+      },
+      {
+        "items": [
+          "Sauce Labs Bike Light",
+          "Sauce Labs Onesie"
+        ],
+        "subtotal": "$17.98",
+        "tax": "$1.44",
+        "total": "$19.42"
+      }
+    ],
+    "error_messages": {
+      "username_required": "Epic sadface: Username is required",
+      "password_required": "Epic sadface: Password is required",
+      "invalid_credentials": "Epic sadface: Username and password do not match any user in this service",
+      "locked_out": "Epic sadface: Sorry, this user has been locked out.",
+      "first_name_required": "Error: First Name is required",
+      "last_name_required": "Error: Last Name is required",
+      "postal_code_required": "Error: Postal Code is required",
+      "protected_route_template": "Epic sadface: You can only access '<path>' when you are logged in."
+    },
+    "checkout_complete_texts": {
+      "heading": "Checkout: Complete!",
+      "header": "Thank you for your order!",
+      "text": "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
+    }
+  },
+  "modules": [
+    {
+      "code": "AUTH",
+      "name": "Authentication",
+      "requirement": "Valid/invalid/empty/locked-out login behavior and session establishment."
+    },
+    {
+      "code": "INV",
+      "name": "Product Inventory",
+      "requirement": "Six products with names, descriptions, prices, images; product details view and back navigation."
+    },
+    {
+      "code": "SORT",
+      "name": "Product Sorting",
+      "requirement": "Name A-Z, Name Z-A, Price low-high, Price high-low."
+    },
+    {
+      "code": "CART",
+      "name": "Shopping Cart",
+      "requirement": "Add multiple products, verify count/details/prices, remove products, cart updates, inventory-cart navigation."
+    },
+    {
+      "code": "CHK",
+      "name": "Checkout Information",
+      "requirement": "First name, last name, postal code mandatory validation, empty-field errors, cancellation, valid continuation."
+    },
+    {
+      "code": "OVR",
+      "name": "Order Overview",
+      "requirement": "Selected products, subtotal, tax, total, read-only summary, Cancel and Finish actions."
+    },
+    {
+      "code": "CMP",
+      "name": "Purchase Completion",
+      "requirement": "Finish order, confirmation content, Back to products/home, cart cleared."
+    },
+    {
+      "code": "LOGOUT",
+      "name": "Logout & Access Control",
+      "requirement": "Logout returns to login; protected pages are inaccessible after logout."
+    }
+  ],
+  "module_dependencies": [
+    {
+      "module_code": "AUTH",
+      "module": "Authentication",
+      "depends_on": [],
+      "provides": "Authenticated session required by every other module",
+      "required_by": [
+        "INV",
+        "SORT",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP",
+        "LOGOUT"
+      ],
+      "dependency_notes": "Entry point. Provides valid session state; logout terminates it."
+    },
+    {
+      "module_code": "INV",
+      "module": "Product Inventory",
+      "depends_on": [
+        "AUTH"
+      ],
+      "provides": "Six-product catalog data (name, description, price, image) and product details pages",
+      "required_by": [
+        "SORT",
+        "CART"
+      ],
+      "dependency_notes": "Sorting operates on the inventory list; cart add starts from inventory or product details."
+    },
+    {
+      "module_code": "SORT",
+      "module": "Product Sorting",
+      "depends_on": [
+        "AUTH",
+        "INV"
+      ],
+      "provides": "Reordered catalog view used when choosing products to add",
+      "required_by": [
+        "CART (optional add-from-sorted-view path)"
+      ],
+      "dependency_notes": "Does not change product data or cart contents; only display order."
+    },
+    {
+      "module_code": "CART",
+      "module": "Shopping Cart",
+      "depends_on": [
+        "AUTH",
+        "INV"
+      ],
+      "provides": "Selected line items, fixed quantity 1, prices, cart badge/count",
+      "required_by": [
+        "CHK",
+        "OVR",
+        "CMP"
+      ],
+      "dependency_notes": "Cart lines and badge feed checkout, overview totals, and post-purchase cart clearing checks."
+    },
+    {
+      "module_code": "CHK",
+      "module": "Checkout Information",
+      "depends_on": [
+        "AUTH",
+        "CART"
+      ],
+      "provides": "Validated customer information and handoff to order overview",
+      "required_by": [
+        "OVR",
+        "CMP"
+      ],
+      "dependency_notes": "Requires at least one cart item; Cancel returns to cart preserving items."
+    },
+    {
+      "module_code": "OVR",
+      "module": "Order Overview",
+      "depends_on": [
+        "AUTH",
+        "CART",
+        "CHK"
+      ],
+      "provides": "Read-only order summary with item total, tax, total; Finish/Cancel actions",
+      "required_by": [
+        "CMP"
+      ],
+      "dependency_notes": "Totals must match cart lines; Cancel aborts to inventory preserving cart; Finish enters completion."
+    },
+    {
+      "module_code": "CMP",
+      "module": "Purchase Completion",
+      "depends_on": [
+        "AUTH",
+        "CART",
+        "CHK",
+        "OVR"
+      ],
+      "provides": "Order confirmation, cleared cart state, Back to products entry to inventory",
+      "required_by": [
+        "INV (post-order return path)"
+      ],
+      "dependency_notes": "Finish requires overview; success clears cart badge; Back to products returns a clean inventory."
+    },
+    {
+      "module_code": "LOGOUT",
+      "module": "Logout & Access Control",
+      "depends_on": [
+        "AUTH",
+        "INV",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP"
+      ],
+      "provides": "Session termination and protected-route guard for all authenticated modules",
+      "required_by": [],
+      "dependency_notes": "Can start from any authenticated module via hamburger menu; after logout every protected URL redirects to login with route-specific error."
+    }
+  ],
+  "dependency_rules": [
+    "All non-authentication modules assume AUTH has completed successfully via a fresh login fixture.",
+    "No test case should rely on state left by another test case; use a fresh browser context or Reset App State for setup.",
+    "Integration cases validate one primary handoff (for example INV->CART, CART->CHK, CHK->OVR) without re-testing unrelated module internals.",
+    "End-to-end cases are listed once under E2E and cover cross-module journeys; they are not duplicated under each module.",
+    "A module failure should be reported against its owning module first; downstream integration/E2E cases depending on it should be marked blocked or failed with dependency trace, not counted as duplicate defects."
+  ],
+  "requirements": [
+    {
+      "id": "REQ-AUTH-01",
+      "module_code": "AUTH",
+      "text": "Valid credentials log the user in and open the inventory."
+    },
+    {
+      "id": "REQ-AUTH-02",
+      "module_code": "AUTH",
+      "text": "Invalid username/password combinations are rejected with an error."
+    },
+    {
+      "id": "REQ-AUTH-03",
+      "module_code": "AUTH",
+      "text": "Empty username and/or password fields are rejected with the correct required-field message."
+    },
+    {
+      "id": "REQ-AUTH-04",
+      "module_code": "AUTH",
+      "text": "Locked-out user cannot log in and sees the locked-out error."
+    },
+    {
+      "id": "REQ-INV-01",
+      "module_code": "INV",
+      "text": "Inventory displays each product's name, description, price, and image."
+    },
+    {
+      "id": "REQ-INV-02",
+      "module_code": "INV",
+      "text": "All six SauceDemo products are present and render completely."
+    },
+    {
+      "id": "REQ-INV-03",
+      "module_code": "INV",
+      "text": "Product details can be opened and Back to products returns to inventory; unknown product ID shows ITEM NOT FOUND."
+    },
+    {
+      "id": "REQ-SORT-01",
+      "module_code": "SORT",
+      "text": "Name (A to Z) sorts all products ascending by name."
+    },
+    {
+      "id": "REQ-SORT-02",
+      "module_code": "SORT",
+      "text": "Name (Z to A) sorts all products descending by name."
+    },
+    {
+      "id": "REQ-SORT-03",
+      "module_code": "SORT",
+      "text": "Price (low to high) sorts all products by non-decreasing price."
+    },
+    {
+      "id": "REQ-SORT-04",
+      "module_code": "SORT",
+      "text": "Price (high to low) sorts all products by non-increasing price."
+    },
+    {
+      "id": "REQ-CART-01",
+      "module_code": "CART",
+      "text": "Adding multiple products updates cart count/badge and cart contents."
+    },
+    {
+      "id": "REQ-CART-02",
+      "module_code": "CART",
+      "text": "Cart lines show correct product details, quantity 1, and prices."
+    },
+    {
+      "id": "REQ-CART-03",
+      "module_code": "CART",
+      "text": "Removing products updates badge and cart lines, including empty-cart edge case and persistence."
+    },
+    {
+      "id": "REQ-CART-04",
+      "module_code": "CART",
+      "text": "Inventory and cart navigation works and preserves cart state."
+    },
+    {
+      "id": "REQ-CHK-01",
+      "module_code": "CHK",
+      "text": "Checkout information requires First Name, Last Name, and Zip/Postal Code."
+    },
+    {
+      "id": "REQ-CHK-02",
+      "module_code": "CHK",
+      "text": "Empty mandatory fields show the corresponding required-field error."
+    },
+    {
+      "id": "REQ-CHK-03",
+      "module_code": "CHK",
+      "text": "Cancelling checkout abandons order placement without corrupting cart state."
+    },
+    {
+      "id": "REQ-CHK-04",
+      "module_code": "CHK",
+      "text": "Valid customer information continues to Order Overview."
+    },
+    {
+      "id": "REQ-OVR-01",
+      "module_code": "OVR",
+      "text": "Order overview lists the selected products and quantities."
+    },
+    {
+      "id": "REQ-OVR-02",
+      "module_code": "OVR",
+      "text": "Order overview displays correct item total, tax, and total."
+    },
+    {
+      "id": "REQ-OVR-03",
+      "module_code": "OVR",
+      "text": "Order overview is a read-only summary with Cancel and Finish actions."
+    },
+    {
+      "id": "REQ-CMP-01",
+      "module_code": "CMP",
+      "text": "Finish completes the purchase and shows confirmation content."
+    },
+    {
+      "id": "REQ-CMP-02",
+      "module_code": "CMP",
+      "text": "Back to products/home returns to inventory."
+    },
+    {
+      "id": "REQ-CMP-03",
+      "module_code": "CMP",
+      "text": "Cart is cleared after purchase completion."
+    },
+    {
+      "id": "REQ-LOGOUT-01",
+      "module_code": "LOGOUT",
+      "text": "Logout from the menu ends the session and returns to the login page."
+    },
+    {
+      "id": "REQ-LOGOUT-02",
+      "module_code": "LOGOUT",
+      "text": "Protected pages are inaccessible after logout and redirect to login with an error."
+    },
+    {
+      "id": "REQ-CROSS-01",
+      "module_code": "E2E",
+      "text": "Complete happy-path journey from login through order confirmation, Back to products, and logout works across all modules."
+    },
+    {
+      "id": "REQ-CROSS-02",
+      "module_code": "E2E",
+      "text": "Cart modification, checkout cancellation/resume, completion, and logout journey preserves correct state until order placement."
+    }
+  ],
+  "test_cases": [
+    {
+      "test_case_id": "TC-AUTH-POS-001",
+      "scenario_id": "TS-AUTH-POS-001",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "positive",
+      "title": "Login succeeds with valid standard_user credentials",
+      "priority": "Critical",
+      "preconditions": [
+        "SauceDemo is reachable.",
+        "Fresh browser context with no authenticated session; login page / is displayed."
+      ],
+      "steps": [
+        "Open https://www.saucedemo.com/.",
+        "Enter username standard_user.",
+        "Enter password secret_sauce.",
+        "Click Login."
+      ],
+      "test_data": {
+        "username": "standard_user",
+        "password": "secret_sauce"
+      },
+      "expected_result": "User is redirected to /inventory.html and sees the Swag Labs inventory page with all 6 products, no login error, and no cart badge.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [
+        1,
+        2,
+        3
+      ],
+      "requirement_ids": [
+        "REQ-AUTH-01",
+        "REQ-INV-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-NEG-001",
+      "scenario_id": "TS-AUTH-NEG-001",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "negative",
+      "title": "Login rejected when username and password are both empty",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Leave Username and Password blank.",
+        "Click Login."
+      ],
+      "test_data": {
+        "username": "",
+        "password": ""
+      },
+      "expected_result": "Login is rejected; page remains on /; error banner shows \"Epic sadface: Username is required\"; user is not authenticated.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-NEG-002",
+      "scenario_id": "TS-AUTH-NEG-002",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "negative",
+      "title": "Login rejected when password is empty for a valid username",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Enter username standard_user.",
+        "Leave Password blank.",
+        "Click Login."
+      ],
+      "test_data": {
+        "username": "standard_user",
+        "password": ""
+      },
+      "expected_result": "Login is rejected; page remains on /; error banner shows \"Epic sadface: Password is required\"; inventory is not shown.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-NEG-003",
+      "scenario_id": "TS-AUTH-NEG-003",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "negative",
+      "title": "Login rejected for wrong password and unknown username variants",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Variant A: enter username standard_user and password wrong_password; click Login.",
+        "Variant B (fresh page): enter username unknown_user and password secret_sauce; click Login."
+      ],
+      "test_data": {
+        "variants": [
+          {
+            "username": "standard_user",
+            "password": "wrong_password"
+          },
+          {
+            "username": "unknown_user",
+            "password": "secret_sauce"
+          }
+        ]
+      },
+      "expected_result": "Each variant stays on / and shows \"Epic sadface: Username and password do not match any user in this service\"; no session or inventory access is granted.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-NEG-004",
+      "scenario_id": "TS-AUTH-NEG-004",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "negative",
+      "title": "Locked-out user cannot log in",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Enter username locked_out_user.",
+        "Enter password secret_sauce.",
+        "Click Login."
+      ],
+      "test_data": {
+        "username": "locked_out_user",
+        "password": "secret_sauce"
+      },
+      "expected_result": "Login is rejected; page remains on /; error banner shows \"Epic sadface: Sorry, this user has been locked out.\"; inventory is not accessible.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-04"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-BND-001",
+      "scenario_id": "TS-AUTH-BND-001",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "boundary",
+      "title": "Whitespace-only credential variants are not accepted as valid login",
+      "priority": "Medium",
+      "preconditions": [
+        "Fresh browser context on the login page / for each variant."
+      ],
+      "steps": [
+        "Variant A: enter three spaces as username and three spaces as password; click Login.",
+        "Variant B (fresh page): enter three spaces as username and secret_sauce as password; click Login.",
+        "Variant C (fresh page): enter standard_user as username and three spaces as password; click Login."
+      ],
+      "test_data": {
+        "variants": [
+          {
+            "username": "   ",
+            "password": "   "
+          },
+          {
+            "username": "   ",
+            "password": "secret_sauce"
+          },
+          {
+            "username": "standard_user",
+            "password": "   "
+          }
+        ]
+      },
+      "expected_result": "Every variant stays on / and shows \"Epic sadface: Username and password do not match any user in this service\"; whitespace values are not trimmed into a valid or falsely empty login; no inventory access.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-BND-002",
+      "scenario_id": "TS-AUTH-BND-002",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "boundary",
+      "title": "Very long credential values are rejected cleanly without crashing the login form",
+      "priority": "Medium",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Enter a 256-character username (256 x 'x') and a 256-character password (256 x 'y').",
+        "Click Login.",
+        "Verify error and form usability.",
+        "Replace fields with standard_user and secret_sauce and click Login."
+      ],
+      "test_data": {
+        "long_username": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "long_password": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "recovery_username": "standard_user",
+        "recovery_password": "secret_sauce"
+      },
+      "expected_result": "Long credentials are rejected with \"Epic sadface: Username and password do not match any user in this service\"; page remains usable; subsequent valid login succeeds and opens /inventory.html.",
+      "depends_on_modules": [],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-01",
+        "REQ-AUTH-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-INT-001",
+      "scenario_id": "TS-AUTH-INT-001",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "integration",
+      "title": "Successful login establishes a session that persists across inventory reload",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Log in with standard_user / secret_sauce.",
+        "Verify redirect to /inventory.html and 6 product cards.",
+        "Reload the inventory page.",
+        "Verify the user remains on /inventory.html with the catalog rendered and no login error."
+      ],
+      "test_data": {
+        "username": "standard_user",
+        "password": "secret_sauce"
+      },
+      "expected_result": "Authenticated session persists across reload; /inventory.html remains available with all 6 products and no login error.",
+      "depends_on_modules": [],
+      "integrates_with": [
+        "INV"
+      ],
+      "flow_steps": [
+        1,
+        2,
+        3
+      ],
+      "requirement_ids": [
+        "REQ-AUTH-01",
+        "REQ-INV-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-AUTH-INT-002",
+      "scenario_id": "TS-AUTH-INT-002",
+      "module": "Authentication",
+      "module_code": "AUTH",
+      "category": "integration",
+      "title": "Failed login does not establish a session and protected inventory remains blocked",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context on the login page /."
+      ],
+      "steps": [
+        "Enter username standard_user and password wrong_password; click Login.",
+        "Verify login error on /.",
+        "Directly navigate to https://www.saucedemo.com/inventory.html.",
+        "Observe resulting URL and error."
+      ],
+      "test_data": {
+        "username": "standard_user",
+        "password": "wrong_password",
+        "target_path": "/inventory.html"
+      },
+      "expected_result": "After failed login, direct /inventory.html navigation redirects to / and shows \"Epic sadface: You can only access '/inventory.html' when you are logged in.\"; login form is displayed; no products are shown.",
+      "depends_on_modules": [],
+      "integrates_with": [
+        "LOGOUT"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-AUTH-02",
+        "REQ-LOGOUT-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-INV-POS-001",
+      "scenario_id": "TS-INV-POS-001",
+      "module": "Product Inventory",
+      "module_code": "INV",
+      "category": "positive",
+      "title": "Inventory displays all six products with names, descriptions, prices, and images",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated as standard_user and on /inventory.html.",
+        "Fresh cart with no added products."
+      ],
+      "steps": [
+        "Verify the product list count is 6.",
+        "For each product card verify name, non-empty description, price, and image/alt text.",
+        "Compare names and prices with the expected catalog table."
+      ],
+      "test_data": {
+        "expected_products": [
+          {
+            "name": "Sauce Labs Backpack",
+            "price": "$29.99"
+          },
+          {
+            "name": "Sauce Labs Bike Light",
+            "price": "$9.99"
+          },
+          {
+            "name": "Sauce Labs Bolt T-Shirt",
+            "price": "$15.99"
+          },
+          {
+            "name": "Sauce Labs Fleece Jacket",
+            "price": "$49.99"
+          },
+          {
+            "name": "Sauce Labs Onesie",
+            "price": "$7.99"
+          },
+          {
+            "name": "Test.allTheThings() T-Shirt (Red)",
+            "price": "$15.99"
+          }
+        ]
+      },
+      "expected_result": "All 6 products are visible in default Name (A to Z) order; each card shows exact name, exact price, non-empty description, and product image with matching alt text; no missing or duplicate product.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-INV-01",
+        "REQ-INV-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-INV-POS-002",
+      "scenario_id": "TS-INV-POS-002",
+      "module": "Product Inventory",
+      "module_code": "INV",
+      "category": "positive",
+      "title": "Product details page matches catalog and Back to products returns to inventory",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html.",
+        "Fresh cart with no added products."
+      ],
+      "steps": [
+        "Locate Sauce Labs Fleece Jacket card.",
+        "Click its product name/image to open details.",
+        "Verify details page fields for the product.",
+        "Click Back to products."
+      ],
+      "test_data": {
+        "product": "Sauce Labs Fleece Jacket",
+        "price": "$49.99",
+        "expected_detail_url_pattern": "/inventory-item.html?id=5"
+      },
+      "expected_result": "Details page shows Sauce Labs Fleece Jacket with matching description, price $49.99, image, and Add to cart button; clicking Back to products returns to /inventory.html with catalog visible.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [],
+      "flow_steps": [
+        6,
+        7
+      ],
+      "requirement_ids": [
+        "REQ-INV-01",
+        "REQ-INV-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-INV-NEG-001",
+      "scenario_id": "TS-INV-NEG-001",
+      "module": "Product Inventory",
+      "module_code": "INV",
+      "category": "negative",
+      "title": "Unknown product ID shows ITEM NOT FOUND with a working Back to products action",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated as standard_user."
+      ],
+      "steps": [
+        "Navigate directly to https://www.saucedemo.com/inventory-item.html?id=does-not-exist.",
+        "Verify the page message and available recovery action.",
+        "Click Back to products."
+      ],
+      "test_data": {
+        "product_id": "does-not-exist",
+        "url": "https://www.saucedemo.com/inventory-item.html?id=does-not-exist"
+      },
+      "expected_result": "Page displays \"ITEM NOT FOUND\" with its apology message; no valid product details are shown; Back to products returns to /inventory.html.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-INV-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-INV-BND-001",
+      "scenario_id": "TS-INV-BND-001",
+      "module": "Product Inventory",
+      "module_code": "INV",
+      "category": "boundary",
+      "title": "First and last catalog products and all six product images render completely",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated on /inventory.html in default Name (A to Z) order."
+      ],
+      "steps": [
+        "Verify first product is Sauce Labs Backpack and last product is Test.allTheThings() T-Shirt (Red).",
+        "Verify both boundary products have non-empty description and expected price/image.",
+        "Verify all 6 product images have non-empty alt text and loaded image dimensions (naturalWidth > 0)."
+      ],
+      "test_data": {
+        "first_product": {
+          "name": "Sauce Labs Backpack",
+          "price": "$29.99"
+        },
+        "last_product": {
+          "name": "Test.allTheThings() T-Shirt (Red)",
+          "price": "$15.99"
+        }
+      },
+      "expected_result": "First and last catalog positions show the expected edge products with complete fields; all 6 product images load with alt text equal to product name; no broken images or empty text.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-INV-01",
+        "REQ-INV-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-INV-INT-001",
+      "scenario_id": "TS-INV-INT-001",
+      "module": "Product Inventory",
+      "module_code": "INV",
+      "category": "integration",
+      "title": "Adding from inventory and returning from product details keeps cart badge and button state in sync",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html.",
+        "Fresh cart with no added products."
+      ],
+      "steps": [
+        "Click Add to cart on Sauce Labs Fleece Jacket.",
+        "Verify button changes to Remove and header cart badge shows 1.",
+        "Open Sauce Labs Fleece Jacket details and verify cart badge still shows 1.",
+        "Click Back to products and verify badge still 1 with Remove button for Fleece Jacket.",
+        "Click Add to cart on Test.allTheThings() T-Shirt (Red); verify badge shows 2 and cart link accessible name indicates 2 items."
+      ],
+      "test_data": {
+        "products": [
+          "Sauce Labs Fleece Jacket",
+          "Test.allTheThings() T-Shirt (Red)"
+        ]
+      },
+      "expected_result": "Inventory and details UI reflect cart state: after first add badge is 1 with Fleece button set to Remove; badge persists through details and back; after second add badge is 2 and cart link reports 2 items.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [
+        "CART"
+      ],
+      "flow_steps": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "requirement_ids": [
+        "REQ-INV-03",
+        "REQ-CART-01"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-POS-001",
+      "scenario_id": "TS-SORT-POS-001",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "positive",
+      "title": "Name (A to Z) sorts all products ascending by name",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Select Name (A to Z) in the sort dropdown.",
+        "Read all product names in displayed order."
+      ],
+      "test_data": {
+        "sort_value": "az",
+        "expected_names": [
+          "Sauce Labs Backpack",
+          "Sauce Labs Bike Light",
+          "Sauce Labs Bolt T-Shirt",
+          "Sauce Labs Fleece Jacket",
+          "Sauce Labs Onesie",
+          "Test.allTheThings() T-Shirt (Red)"
+        ]
+      },
+      "expected_result": "All 6 products appear in the exact A-to-Z order listed; no product is missing or duplicated.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-SORT-01"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-POS-002",
+      "scenario_id": "TS-SORT-POS-002",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "positive",
+      "title": "Name (Z to A) sorts all products descending by name",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Select Name (Z to A) in the sort dropdown.",
+        "Read all product names in displayed order."
+      ],
+      "test_data": {
+        "sort_value": "za",
+        "expected_names": [
+          "Test.allTheThings() T-Shirt (Red)",
+          "Sauce Labs Onesie",
+          "Sauce Labs Fleece Jacket",
+          "Sauce Labs Bolt T-Shirt",
+          "Sauce Labs Bike Light",
+          "Sauce Labs Backpack"
+        ]
+      },
+      "expected_result": "All 6 products appear in the exact Z-to-A order listed; no product is missing or duplicated.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-SORT-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-POS-003",
+      "scenario_id": "TS-SORT-POS-003",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "positive",
+      "title": "Price (low to high) sorts all products ascending by price",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Select Price (low to high) in the sort dropdown.",
+        "Read all product prices and names in displayed order."
+      ],
+      "test_data": {
+        "sort_value": "lohi",
+        "expected_prices": [
+          "$7.99",
+          "$9.99",
+          "$15.99",
+          "$15.99",
+          "$29.99",
+          "$49.99"
+        ],
+        "expected_names": [
+          "Sauce Labs Onesie",
+          "Sauce Labs Bike Light",
+          "Sauce Labs Bolt T-Shirt",
+          "Test.allTheThings() T-Shirt (Red)",
+          "Sauce Labs Backpack",
+          "Sauce Labs Fleece Jacket"
+        ]
+      },
+      "expected_result": "All 6 products appear in non-decreasing price order matching the listed names and prices; equal $15.99 products remain present once each.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [
+        4
+      ],
+      "requirement_ids": [
+        "REQ-SORT-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-POS-004",
+      "scenario_id": "TS-SORT-POS-004",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "positive",
+      "title": "Price (high to low) sorts all products descending by price",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Select Price (high to low) in the sort dropdown.",
+        "Read all product prices and names in displayed order."
+      ],
+      "test_data": {
+        "sort_value": "hilo",
+        "expected_prices": [
+          "$49.99",
+          "$29.99",
+          "$15.99",
+          "$15.99",
+          "$9.99",
+          "$7.99"
+        ],
+        "expected_names": [
+          "Sauce Labs Fleece Jacket",
+          "Sauce Labs Backpack",
+          "Sauce Labs Bolt T-Shirt",
+          "Test.allTheThings() T-Shirt (Red)",
+          "Sauce Labs Bike Light",
+          "Sauce Labs Onesie"
+        ]
+      },
+      "expected_result": "All 6 products appear in non-increasing price order matching the listed names and prices; equal $15.99 products remain present once each.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-SORT-04"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-NEG-001",
+      "scenario_id": "TS-SORT-NEG-001",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "negative",
+      "title": "Closing sort dropdown without selecting a new option preserves current order",
+      "priority": "Low",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Select Price (low to high) and record displayed order.",
+        "Open the sort dropdown and dismiss it with Escape without choosing another option.",
+        "Verify displayed order and selected option."
+      ],
+      "test_data": {
+        "initial_sort": "lohi",
+        "cancelled_action": "Open dropdown then press Escape"
+      },
+      "expected_result": "Selected option remains Price (low to high); product order remains [Onesie, Bike Light, Bolt T-Shirt, Red T-Shirt, Backpack, Fleece Jacket]; no navigation, error, or cart change occurs.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-SORT-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-BND-001",
+      "scenario_id": "TS-SORT-BND-001",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "boundary",
+      "title": "Equal-price tie boundary keeps both $15.99 products present and adjacent in price sorts",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Select Price (low to high).",
+        "Verify both $15.99 products (Sauce Labs Bolt T-Shirt and Test.allTheThings() T-Shirt (Red)) are present once each and adjacent.",
+        "Select Price (high to low) and repeat the verification."
+      ],
+      "test_data": {
+        "tie_price": "$15.99",
+        "tie_products": [
+          "Sauce Labs Bolt T-Shirt",
+          "Test.allTheThings() T-Shirt (Red)"
+        ]
+      },
+      "expected_result": "In both price sorts exactly 6 products are shown; both tie-priced products appear exactly once, adjacent to each other, with no product dropped or duplicated; price sequence remains monotonic.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-SORT-03",
+        "REQ-SORT-04"
+      ]
+    },
+    {
+      "test_case_id": "TC-SORT-INT-001",
+      "scenario_id": "TS-SORT-INT-001",
+      "module": "Product Sorting",
+      "module_code": "SORT",
+      "category": "integration",
+      "title": "Products added from a sorted view enter cart with correct identities and prices",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated on /inventory.html with a fresh cart."
+      ],
+      "steps": [
+        "Select Price (low to high); verify cheapest is Sauce Labs Onesie ($7.99) and most expensive is Sauce Labs Fleece Jacket ($49.99).",
+        "Add Sauce Labs Onesie and Sauce Labs Fleece Jacket to cart.",
+        "Open cart and verify both line items, quantities 1, and prices."
+      ],
+      "test_data": {
+        "sort_value": "lohi",
+        "products": [
+          {
+            "name": "Sauce Labs Onesie",
+            "price": "$7.99"
+          },
+          {
+            "name": "Sauce Labs Fleece Jacket",
+            "price": "$49.99"
+          }
+        ]
+      },
+      "expected_result": "Cart badge shows 2; cart lists Sauce Labs Onesie at $7.99 and Sauce Labs Fleece Jacket at $49.99 with quantity 1 each; sorting display order does not alter product identity, price, or cart count.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [
+        "CART"
+      ],
+      "flow_steps": [
+        4
+      ],
+      "requirement_ids": [
+        "REQ-SORT-03",
+        "REQ-CART-01",
+        "REQ-CART-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-CART-POS-001",
+      "scenario_id": "TS-CART-POS-001",
+      "module": "Shopping Cart",
+      "module_code": "CART",
+      "category": "positive",
+      "title": "Adding multiple products updates badge and cart displays correct items, quantities, prices",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated on /inventory.html with a fresh cart."
+      ],
+      "steps": [
+        "Add Sauce Labs Fleece Jacket to cart.",
+        "Add Test.allTheThings() T-Shirt (Red) to cart.",
+        "Verify header cart badge shows 2 and cart link reports 2 items.",
+        "Open the cart and verify line items, descriptions, quantities, and prices."
+      ],
+      "test_data": {
+        "products": [
+          {
+            "name": "Sauce Labs Fleece Jacket",
+            "price": "$49.99"
+          },
+          {
+            "name": "Test.allTheThings() T-Shirt (Red)",
+            "price": "$15.99"
+          }
+        ]
+      },
+      "expected_result": "Cart opens at /cart.html with exactly 2 line items; each shows the correct product name, non-empty description, quantity 1, and exact price ($49.99 and $15.99); cart badge remains 2.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [
+        5,
+        8,
+        9
+      ],
+      "requirement_ids": [
+        "REQ-CART-01",
+        "REQ-CART-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-CART-POS-002",
+      "scenario_id": "TS-CART-POS-002",
+      "module": "Shopping Cart",
+      "module_code": "CART",
+      "category": "positive",
+      "title": "Removing one product from a multi-item cart updates badge and remaining line",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated; cart contains Sauce Labs Backpack and Sauce Labs Bike Light; on /cart.html."
+      ],
+      "steps": [
+        "Click Remove for Sauce Labs Backpack.",
+        "Verify cart line items and header badge."
+      ],
+      "test_data": {
+        "initial_cart": [
+          "Sauce Labs Backpack",
+          "Sauce Labs Bike Light"
+        ],
+        "remove_product": "Sauce Labs Backpack"
+      },
+      "expected_result": "Only Sauce Labs Bike Light remains in cart with quantity 1 and price $9.99; Sauce Labs Backpack is gone; cart badge updates from 2 to 1; no error is shown.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CART-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CART-NEG-001",
+      "scenario_id": "TS-CART-NEG-001",
+      "module": "Shopping Cart",
+      "module_code": "CART",
+      "category": "negative",
+      "title": "Removed cart item stays absent after page reload",
+      "priority": "Medium",
+      "preconditions": [
+        "Cart contains Sauce Labs Backpack and Sauce Labs Bike Light; Sauce Labs Backpack has just been removed; cart badge is 1."
+      ],
+      "steps": [
+        "Reload /cart.html.",
+        "Verify cart contents and badge."
+      ],
+      "test_data": {
+        "removed_product": "Sauce Labs Backpack",
+        "remaining_product": "Sauce Labs Bike Light"
+      },
+      "expected_result": "After reload, Sauce Labs Backpack does not reappear; only Sauce Labs Bike Light remains with quantity 1 and price $9.99; badge shows 1.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CART-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CART-BND-001",
+      "scenario_id": "TS-CART-BND-001",
+      "module": "Shopping Cart",
+      "module_code": "CART",
+      "category": "boundary",
+      "title": "Removing the only cart item shows empty cart state and hides badge",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated; cart contains only Sauce Labs Backpack; on /cart.html."
+      ],
+      "steps": [
+        "Click Remove for Sauce Labs Backpack.",
+        "Verify cart line items, header badge, and available cart actions."
+      ],
+      "test_data": {
+        "only_product": "Sauce Labs Backpack"
+      },
+      "expected_result": "Cart shows zero line items (empty cart state); header cart badge is not visible; Continue Shopping and Checkout controls remain available; no stale Backpack entry or error appears.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CART-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CART-INT-001",
+      "scenario_id": "TS-CART-INT-001",
+      "module": "Shopping Cart",
+      "module_code": "CART",
+      "category": "integration",
+      "title": "Continue Shopping round-trip preserves cart and inventory Add/Remove state",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated; cart contains Sauce Labs Backpack only; on /cart.html."
+      ],
+      "steps": [
+        "Click Continue Shopping.",
+        "Verify /inventory.html loads, badge shows 1, and Backpack button shows Remove.",
+        "Add Sauce Labs Bike Light from inventory.",
+        "Open cart and verify both products appear with quantity 1 and correct prices."
+      ],
+      "test_data": {
+        "initial_product": "Sauce Labs Backpack",
+        "added_product": "Sauce Labs Bike Light"
+      },
+      "expected_result": "Continue Shopping returns to /inventory.html with cart badge 1 and Backpack button as Remove; adding Bike Light updates badge to 2; cart lists Backpack $29.99 and Bike Light $9.99 with quantity 1 each.",
+      "depends_on_modules": [
+        "AUTH",
+        "INV"
+      ],
+      "integrates_with": [
+        "INV"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CART-04",
+        "REQ-CART-01",
+        "REQ-CART-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-POS-001",
+      "scenario_id": "TS-CHK-POS-001",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "positive",
+      "title": "Valid first name, last name, and postal code continue to order overview",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated with at least one product in cart; on /cart.html."
+      ],
+      "steps": [
+        "Click Checkout to open /checkout-step-one.html.",
+        "Enter First Name sachin.",
+        "Enter Last Name kumar.",
+        "Enter Zip/Postal Code 800056.",
+        "Click Continue."
+      ],
+      "test_data": {
+        "firstName": "sachin",
+        "lastName": "kumar",
+        "postalCode": "800056"
+      },
+      "expected_result": "User is navigated to /checkout-step-two.html with heading \"Checkout: Overview\"; no validation error is displayed; order summary is rendered.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [
+        "OVR"
+      ],
+      "flow_steps": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "requirement_ids": [
+        "REQ-CHK-01",
+        "REQ-CHK-04"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-NEG-001",
+      "scenario_id": "TS-CHK-NEG-001",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "negative",
+      "title": "Submitting checkout with all fields empty shows First Name required error",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated with at least one cart item; on /checkout-step-one.html."
+      ],
+      "steps": [
+        "Leave First Name, Last Name, and Zip/Postal Code blank.",
+        "Click Continue."
+      ],
+      "test_data": {
+        "firstName": "",
+        "lastName": "",
+        "postalCode": ""
+      },
+      "expected_result": "Page stays on /checkout-step-one.html and displays \"Error: First Name is required\"; user is not taken to overview; cart contents remain unchanged.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-01",
+        "REQ-CHK-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-NEG-002",
+      "scenario_id": "TS-CHK-NEG-002",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "negative",
+      "title": "Submitting checkout with only First Name filled shows Last Name required error",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated with at least one cart item; on /checkout-step-one.html."
+      ],
+      "steps": [
+        "Enter First Name sachin.",
+        "Leave Last Name and Zip/Postal Code blank.",
+        "Click Continue."
+      ],
+      "test_data": {
+        "firstName": "sachin",
+        "lastName": "",
+        "postalCode": ""
+      },
+      "expected_result": "Page stays on /checkout-step-one.html and displays \"Error: Last Name is required\"; overview is not shown.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-01",
+        "REQ-CHK-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-NEG-003",
+      "scenario_id": "TS-CHK-NEG-003",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "negative",
+      "title": "Submitting checkout without postal code shows Postal Code required error",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated with at least one cart item; on /checkout-step-one.html."
+      ],
+      "steps": [
+        "Enter First Name sachin.",
+        "Enter Last Name kumar.",
+        "Leave Zip/Postal Code blank.",
+        "Click Continue."
+      ],
+      "test_data": {
+        "firstName": "sachin",
+        "lastName": "kumar",
+        "postalCode": ""
+      },
+      "expected_result": "Page stays on /checkout-step-one.html and displays \"Error: Postal Code is required\"; overview is not shown.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-01",
+        "REQ-CHK-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-BND-001",
+      "scenario_id": "TS-CHK-BND-001",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "boundary",
+      "title": "Single-character mandatory field values are accepted and continue to overview",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated; cart contains Sauce Labs Backpack only; on /checkout-step-one.html."
+      ],
+      "steps": [
+        "Enter First Name A.",
+        "Enter Last Name B.",
+        "Enter Zip/Postal Code C.",
+        "Click Continue."
+      ],
+      "test_data": {
+        "firstName": "A",
+        "lastName": "B",
+        "postalCode": "C"
+      },
+      "expected_result": "Single-character values satisfy mandatory fields and navigate to /checkout-step-two.html (Checkout: Overview); no validation error is shown.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [
+        "OVR"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-01",
+        "REQ-CHK-04"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-INT-001",
+      "scenario_id": "TS-CHK-INT-001",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "integration",
+      "title": "Cancel from checkout information returns to cart with items preserved",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated; cart contains Sauce Labs Backpack only; on /checkout-step-one.html."
+      ],
+      "steps": [
+        "Click Cancel.",
+        "Verify URL, cart line item, and badge.",
+        "Verify no order confirmation or checkout overview is shown."
+      ],
+      "test_data": {
+        "cart_product": "Sauce Labs Backpack",
+        "cancel_from": "/checkout-step-one.html"
+      },
+      "expected_result": "User returns to /cart.html; Sauce Labs Backpack remains listed with quantity 1 and price $29.99; badge shows 1; no order was placed.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [
+        "CART"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CHK-INT-002",
+      "scenario_id": "TS-CHK-INT-002",
+      "module": "Checkout Information",
+      "module_code": "CHK",
+      "category": "integration",
+      "title": "Validation error clears and checkout proceeds after correcting required fields",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated with at least one cart item; on /checkout-step-one.html."
+      ],
+      "steps": [
+        "Click Continue with all fields empty and verify error is shown.",
+        "Enter First Name sachin, Last Name kumar, Zip/Postal Code 800056.",
+        "Click Continue.",
+        "Verify overview page loads without the previous validation error."
+      ],
+      "test_data": {
+        "firstName": "sachin",
+        "lastName": "kumar",
+        "postalCode": "800056"
+      },
+      "expected_result": "After correction, checkout advances to /checkout-step-two.html (Checkout: Overview) and no \"First Name is required\" error remains visible.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART"
+      ],
+      "integrates_with": [
+        "OVR"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-01",
+        "REQ-CHK-04"
+      ]
+    },
+    {
+      "test_case_id": "TC-OVR-POS-001",
+      "scenario_id": "TS-OVR-POS-001",
+      "module": "Order Overview",
+      "module_code": "OVR",
+      "category": "positive",
+      "title": "Order overview shows selected products and correct subtotal, tax, and total",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated; Backpack and Bike Light in cart; checkout info completed; on /checkout-step-two.html."
+      ],
+      "steps": [
+        "Verify each overview line item name, quantity, and price.",
+        "Read Item total, Tax, and Total labels.",
+        "Verify Finish and Cancel actions are present."
+      ],
+      "test_data": {
+        "items": [
+          {
+            "name": "Sauce Labs Backpack",
+            "quantity": 1,
+            "price": "$29.99"
+          },
+          {
+            "name": "Sauce Labs Bike Light",
+            "quantity": 1,
+            "price": "$9.99"
+          }
+        ],
+        "expected_subtotal": "Item total: $39.98",
+        "expected_tax": "Tax: $3.20",
+        "expected_total": "Total: $43.18"
+      },
+      "expected_result": "Overview heading is \"Checkout: Overview\"; both products appear with quantity 1 and exact prices; totals read \"Item total: $39.98\", \"Tax: $3.20\", \"Total: $43.18\"; Cancel and Finish are available.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK"
+      ],
+      "integrates_with": [],
+      "flow_steps": [
+        16
+      ],
+      "requirement_ids": [
+        "REQ-OVR-01",
+        "REQ-OVR-02",
+        "REQ-OVR-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-OVR-NEG-001",
+      "scenario_id": "TS-OVR-NEG-001",
+      "module": "Order Overview",
+      "module_code": "OVR",
+      "category": "negative",
+      "title": "Order overview is read-only with no editable quantity or price controls",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated with at least one cart item; checkout info completed; on /checkout-step-two.html."
+      ],
+      "steps": [
+        "Inspect overview line items and totals for editable quantity/price inputs.",
+        "Verify available interactive actions are limited to Cancel and Finish (plus navigation menu).",
+        "Verify displayed prices remain equal to catalog/cart prices."
+      ],
+      "test_data": {
+        "item": "Sauce Labs Backpack",
+        "price": "$29.99"
+      },
+      "expected_result": "No editable quantity, price, or product fields exist in the overview; item quantity stays 1 and price stays $29.99; only Cancel and Finish actions can change page state.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-OVR-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-OVR-BND-001",
+      "scenario_id": "TS-OVR-BND-001",
+      "module": "Order Overview",
+      "module_code": "OVR",
+      "category": "boundary",
+      "title": "Single-item order tax rounding totals are correct",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated; cart contains only Sauce Labs Backpack ($29.99); checkout info completed; on /checkout-step-two.html."
+      ],
+      "steps": [
+        "Verify overview shows one line item for Sauce Labs Backpack with quantity 1.",
+        "Read subtotal, tax, and total labels."
+      ],
+      "test_data": {
+        "items": [
+          {
+            "name": "Sauce Labs Backpack",
+            "quantity": 1,
+            "price": "$29.99"
+          }
+        ],
+        "expected_subtotal": "Item total: $29.99",
+        "expected_tax": "Tax: $2.40",
+        "expected_total": "Total: $32.39"
+      },
+      "expected_result": "Single-item order overview displays one line item and totals \"Item total: $29.99\", \"Tax: $2.40\", \"Total: $32.39\" (8% tax rounded to 2 decimals).",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-OVR-01",
+        "REQ-OVR-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-OVR-INT-001",
+      "scenario_id": "TS-OVR-INT-001",
+      "module": "Order Overview",
+      "module_code": "OVR",
+      "category": "integration",
+      "title": "Overview reflects cart removal before checkout",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html with a fresh cart."
+      ],
+      "steps": [
+        "Add Sauce Labs Backpack and Sauce Labs Bike Light to cart.",
+        "Open cart and remove Sauce Labs Backpack.",
+        "Click Checkout; enter sachin / kumar / 800056; click Continue.",
+        "Verify overview line items, subtotal, tax, and total."
+      ],
+      "test_data": {
+        "removed_product": "Sauce Labs Backpack",
+        "remaining_product": {
+          "name": "Sauce Labs Bike Light",
+          "quantity": 1,
+          "price": "$9.99"
+        },
+        "expected_subtotal": "Item total: $9.99",
+        "expected_tax": "Tax: $0.80",
+        "expected_total": "Total: $10.79"
+      },
+      "expected_result": "Overview lists only Sauce Labs Bike Light (quantity 1, $9.99); totals read \"Item total: $9.99\", \"Tax: $0.80\", \"Total: $10.79\"; removed Backpack is absent and badge remains 1.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK"
+      ],
+      "integrates_with": [
+        "CART"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-OVR-01",
+        "REQ-OVR-02",
+        "REQ-CART-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CMP-POS-001",
+      "scenario_id": "TS-CMP-POS-001",
+      "module": "Purchase Completion",
+      "module_code": "CMP",
+      "category": "positive",
+      "title": "Finishing a multi-item order shows confirmation and clears the cart",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated; Backpack and Bike Light in cart; checkout info completed; on /checkout-step-two.html."
+      ],
+      "steps": [
+        "Click Finish.",
+        "Verify confirmation page URL, heading, header, and message.",
+        "Verify header cart badge is cleared."
+      ],
+      "test_data": {
+        "items": [
+          "Sauce Labs Backpack",
+          "Sauce Labs Bike Light"
+        ],
+        "expected_heading": "Checkout: Complete!",
+        "expected_header": "Thank you for your order!",
+        "expected_text": "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
+      },
+      "expected_result": "User lands on /checkout-complete.html showing \"Checkout: Complete!\", \"Thank you for your order!\", and the dispatch message; cart badge is hidden/0, confirming cart cleared.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK",
+        "OVR"
+      ],
+      "integrates_with": [
+        "CART"
+      ],
+      "flow_steps": [
+        17,
+        18
+      ],
+      "requirement_ids": [
+        "REQ-CMP-01",
+        "REQ-CMP-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CMP-NEG-001",
+      "scenario_id": "TS-CMP-NEG-001",
+      "module": "Purchase Completion",
+      "module_code": "CMP",
+      "category": "negative",
+      "title": "Cancelling on overview prevents order confirmation and preserves cart",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated; Backpack in cart; checkout info completed; on /checkout-step-two.html."
+      ],
+      "steps": [
+        "Click Cancel on order overview.",
+        "Verify resulting URL and cart state.",
+        "Verify confirmation content is not displayed."
+      ],
+      "test_data": {
+        "cart_product": "Sauce Labs Backpack"
+      },
+      "expected_result": "User is returned to /inventory.html; no \"Thank you for your order!\" confirmation is shown; cart badge still shows 1 and Backpack remains in cart.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK",
+        "OVR"
+      ],
+      "integrates_with": [
+        "OVR"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CHK-03",
+        "REQ-OVR-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CMP-BND-001",
+      "scenario_id": "TS-CMP-BND-001",
+      "module": "Purchase Completion",
+      "module_code": "CMP",
+      "category": "boundary",
+      "title": "Minimum single-quantity order completes successfully and clears cart",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated; cart contains only Sauce Labs Onesie ($7.99); checkout info completed; on /checkout-step-two.html."
+      ],
+      "steps": [
+        "Click Finish on the single-item overview.",
+        "Verify confirmation header and message.",
+        "Verify cart badge is cleared."
+      ],
+      "test_data": {
+        "items": [
+          {
+            "name": "Sauce Labs Onesie",
+            "quantity": 1,
+            "price": "$7.99"
+          }
+        ]
+      },
+      "expected_result": "Single-item order completes to /checkout-complete.html with header \"Thank you for your order!\" and dispatch text; cart badge is hidden/0.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK",
+        "OVR"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CMP-01",
+        "REQ-CMP-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-CMP-INT-001",
+      "scenario_id": "TS-CMP-INT-001",
+      "module": "Purchase Completion",
+      "module_code": "CMP",
+      "category": "integration",
+      "title": "Back to products after completion returns clean inventory and new cart can start",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated; an order has just been completed with confirmed empty cart; on /checkout-complete.html."
+      ],
+      "steps": [
+        "Click Back to products.",
+        "Verify /inventory.html loads with cart badge hidden.",
+        "Verify product buttons show Add to cart (not Remove).",
+        "Add Sauce Labs Backpack and verify badge shows 1."
+      ],
+      "test_data": {
+        "new_product": "Sauce Labs Backpack"
+      },
+      "expected_result": "Back to products returns to /inventory.html; cart badge is hidden and all products show Add to cart; adding Backpack starts a fresh cart with badge 1.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK",
+        "OVR"
+      ],
+      "integrates_with": [
+        "INV",
+        "CART"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CMP-02",
+        "REQ-CMP-03"
+      ]
+    },
+    {
+      "test_case_id": "TC-LOGOUT-POS-001",
+      "scenario_id": "TS-LOGOUT-POS-001",
+      "module": "Logout & Access Control",
+      "module_code": "LOGOUT",
+      "category": "positive",
+      "title": "Logout from inventory via menu returns to login page",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated as standard_user on /inventory.html."
+      ],
+      "steps": [
+        "Click Open Menu.",
+        "Click Logout.",
+        "Verify resulting URL and page content."
+      ],
+      "test_data": {
+        "start_url": "/inventory.html"
+      },
+      "expected_result": "User is redirected to https://www.saucedemo.com/ (login page); login form is displayed; inventory and product content are no longer shown.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [],
+      "flow_steps": [
+        35,
+        36
+      ],
+      "requirement_ids": [
+        "REQ-LOGOUT-01"
+      ]
+    },
+    {
+      "test_case_id": "TC-LOGOUT-NEG-001",
+      "scenario_id": "TS-LOGOUT-NEG-001",
+      "module": "Logout & Access Control",
+      "module_code": "LOGOUT",
+      "category": "negative",
+      "title": "All protected routes are denied after logout with route-specific error",
+      "priority": "Critical",
+      "preconditions": [
+        "Authenticated as standard_user, then logged out; on login page /."
+      ],
+      "steps": [
+        "Attempt direct navigation to /inventory.html.",
+        "Attempt direct navigation to /cart.html.",
+        "Attempt direct navigation to /checkout-step-one.html.",
+        "Attempt direct navigation to /checkout-step-two.html.",
+        "Attempt direct navigation to /checkout-complete.html.",
+        "For each attempt record URL and error banner."
+      ],
+      "test_data": {
+        "protected_paths": [
+          "/inventory.html",
+          "/cart.html",
+          "/checkout-step-one.html",
+          "/checkout-step-two.html",
+          "/checkout-complete.html"
+        ]
+      },
+      "expected_result": "Every protected path redirects to / and shows \"Epic sadface: You can only access '<path>' when you are logged in.\" for that path; no protected page content is accessible.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [
+        "INV",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-LOGOUT-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-LOGOUT-BND-001",
+      "scenario_id": "TS-LOGOUT-BND-001",
+      "module": "Logout & Access Control",
+      "module_code": "LOGOUT",
+      "category": "boundary",
+      "title": "Logout from deepest confirmation page terminates session and protects routes",
+      "priority": "Medium",
+      "preconditions": [
+        "Authenticated; order just completed; on /checkout-complete.html."
+      ],
+      "steps": [
+        "Click Open Menu on confirmation page.",
+        "Click Logout.",
+        "Verify return to login page.",
+        "Attempt direct navigation to /checkout-complete.html and /inventory.html."
+      ],
+      "test_data": {
+        "start_url": "/checkout-complete.html",
+        "post_logout_probes": [
+          "/checkout-complete.html",
+          "/inventory.html"
+        ]
+      },
+      "expected_result": "Even from the deepest page, Logout returns to / login; both protected probes redirect to / with the matching protected-route error; confirmation content is no longer accessible.",
+      "depends_on_modules": [
+        "AUTH",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP"
+      ],
+      "integrates_with": [],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-LOGOUT-01",
+        "REQ-LOGOUT-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-LOGOUT-INT-001",
+      "scenario_id": "TS-LOGOUT-INT-001",
+      "module": "Logout & Access Control",
+      "module_code": "LOGOUT",
+      "category": "integration",
+      "title": "Logout and re-login cycle restores inventory access in a new session",
+      "priority": "High",
+      "preconditions": [
+        "Authenticated on /inventory.html."
+      ],
+      "steps": [
+        "Open menu and click Logout; verify login page /.",
+        "Enter standard_user / secret_sauce and click Login.",
+        "Verify redirect to /inventory.html and presence of 6 products."
+      ],
+      "test_data": {
+        "username": "standard_user",
+        "password": "secret_sauce"
+      },
+      "expected_result": "Logout ends the previous session; logging in again succeeds and returns to /inventory.html with all 6 products visible and no login error.",
+      "depends_on_modules": [
+        "AUTH"
+      ],
+      "integrates_with": [
+        "AUTH",
+        "INV"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-LOGOUT-01",
+        "REQ-AUTH-01"
+      ]
+    },
+    {
+      "test_case_id": "TC-E2E-001",
+      "scenario_id": "TS-E2E-001",
+      "module": "Cross-Module",
+      "module_code": "E2E",
+      "category": "end_to_end",
+      "title": "Complete purchase journey from login through confirmation, Back to products, and logout",
+      "priority": "Critical",
+      "preconditions": [
+        "Fresh browser context; SauceDemo reachable; no authenticated session or cart items."
+      ],
+      "steps": [
+        "Open / and log in as standard_user / secret_sauce; verify /inventory.html has 6 products.",
+        "Sort Price (low to high) and verify Fleece Jacket is last ($49.99).",
+        "Add Sauce Labs Fleece Jacket, open its details, click Back to products.",
+        "Add Test.allTheThings() T-Shirt (Red); verify cart badge shows 2.",
+        "Open cart and verify both products with quantity 1 and prices $49.99 / $15.99.",
+        "Click Checkout; fill sachin / kumar / 800056; click Continue.",
+        "On Order Overview verify both items and totals: Item total $65.98, Tax $5.28, Total $71.26.",
+        "Click Finish and verify confirmation header and message.",
+        "Click Back to products; verify inventory and hidden cart badge.",
+        "Open menu, click Logout; verify login page; direct /inventory.html redirects to / with protected-route error."
+      ],
+      "test_data": {
+        "credentials": {
+          "username": "standard_user",
+          "password": "secret_sauce"
+        },
+        "sort_value": "lohi",
+        "products": [
+          {
+            "name": "Sauce Labs Fleece Jacket",
+            "price": "$49.99"
+          },
+          {
+            "name": "Test.allTheThings() T-Shirt (Red)",
+            "price": "$15.99"
+          }
+        ],
+        "checkout": {
+          "firstName": "sachin",
+          "lastName": "kumar",
+          "postalCode": "800056"
+        },
+        "expected_subtotal": "Item total: $65.98",
+        "expected_tax": "Tax: $5.28",
+        "expected_total": "Total: $71.26",
+        "expected_confirmation_header": "Thank you for your order!",
+        "expected_confirmation_text": "Your order has been dispatched, and will arrive just as fast as the pony can get there!",
+        "expected_post_logout_error": "Epic sadface: You can only access '/inventory.html' when you are logged in."
+      },
+      "expected_result": "Entire journey succeeds: login opens 6-product inventory; sort, add, details/back, cart count/lines all correct; checkout reaches overview with exact totals $65.98/$5.28/$71.26; Finish shows confirmation and clears badge; Back to products returns clean inventory; Logout returns login and blocks /inventory.html with route error.",
+      "depends_on_modules": [],
+      "integrates_with": [
+        "AUTH",
+        "INV",
+        "SORT",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP",
+        "LOGOUT"
+      ],
+      "modules_involved": [
+        "AUTH",
+        "INV",
+        "SORT",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP",
+        "LOGOUT"
+      ],
+      "flow_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "requirement_ids": [
+        "REQ-CROSS-01",
+        "REQ-AUTH-01",
+        "REQ-INV-01",
+        "REQ-INV-02",
+        "REQ-INV-03",
+        "REQ-SORT-03",
+        "REQ-CART-01",
+        "REQ-CART-02",
+        "REQ-CHK-01",
+        "REQ-CHK-04",
+        "REQ-OVR-01",
+        "REQ-OVR-02",
+        "REQ-CMP-01",
+        "REQ-CMP-02",
+        "REQ-CMP-03",
+        "REQ-LOGOUT-01",
+        "REQ-LOGOUT-02"
+      ]
+    },
+    {
+      "test_case_id": "TC-E2E-002",
+      "scenario_id": "TS-E2E-002",
+      "module": "Cross-Module",
+      "module_code": "E2E",
+      "category": "end_to_end",
+      "title": "Cart modification, checkout cancellation/resume, completion, and logout journey preserves state",
+      "priority": "High",
+      "preconditions": [
+        "Fresh browser context; SauceDemo reachable; no authenticated session or cart items."
+      ],
+      "steps": [
+        "Log in as standard_user / secret_sauce; add Sauce Labs Backpack and Sauce Labs Bike Light; verify badge 2.",
+        "Open cart; remove Backpack; verify only Bike Light remains and badge is 1.",
+        "Reload cart; verify Backpack stays absent, Bike Light remains, badge 1.",
+        "Click Continue Shopping; verify inventory, Backpack button Add to cart, Bike Light button Remove.",
+        "Add Sauce Labs Onesie; verify badge 2; open cart and verify Bike Light + Onesie.",
+        "Click Checkout, then Cancel; verify return to cart with both items and badge 2.",
+        "Click Checkout again; fill sachin / kumar / 800056; click Continue.",
+        "Verify overview has Bike Light + Onesie with Item total $17.98, Tax $1.44, Total $19.42.",
+        "Click Cancel on overview; verify return to /inventory.html with badge 2 and no confirmation page.",
+        "Open cart, click Checkout, fill sachin / kumar / 800056, Continue, then Finish.",
+        "Verify confirmation header/text and cleared cart badge.",
+        "Click Back to products; verify inventory and hidden badge; Logout via menu; attempt /cart.html and verify redirect/error."
+      ],
+      "test_data": {
+        "credentials": {
+          "username": "standard_user",
+          "password": "secret_sauce"
+        },
+        "initial_products": [
+          "Sauce Labs Backpack",
+          "Sauce Labs Bike Light"
+        ],
+        "removed_product": "Sauce Labs Backpack",
+        "added_product": "Sauce Labs Onesie",
+        "checkout": {
+          "firstName": "sachin",
+          "lastName": "kumar",
+          "postalCode": "800056"
+        },
+        "expected_subtotal": "Item total: $17.98",
+        "expected_tax": "Tax: $1.44",
+        "expected_total": "Total: $19.42",
+        "post_logout_probe": "/cart.html",
+        "expected_post_logout_error": "Epic sadface: You can only access '/cart.html' when you are logged in."
+      },
+      "expected_result": "Cart edits persist correctly across reload/navigation; cancelling at checkout info and overview never places an order and keeps cart intact; resumed checkout reaches overview with exact totals $17.98/$1.44/$19.42; Finish shows confirmation and clears cart; Back to products returns clean inventory; Logout returns login and blocks /cart.html with route error.",
+      "depends_on_modules": [],
+      "integrates_with": [
+        "AUTH",
+        "INV",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP",
+        "LOGOUT"
+      ],
+      "modules_involved": [
+        "AUTH",
+        "INV",
+        "CART",
+        "CHK",
+        "OVR",
+        "CMP",
+        "LOGOUT"
+      ],
+      "flow_steps": [],
+      "requirement_ids": [
+        "REQ-CROSS-02",
+        "REQ-AUTH-01",
+        "REQ-INV-01",
+        "REQ-CART-01",
+        "REQ-CART-03",
+        "REQ-CART-04",
+        "REQ-CHK-03",
+        "REQ-CHK-04",
+        "REQ-OVR-01",
+        "REQ-OVR-02",
+        "REQ-OVR-03",
+        "REQ-CMP-01",
+        "REQ-CMP-02",
+        "REQ-CMP-03",
+        "REQ-LOGOUT-01",
+        "REQ-LOGOUT-02"
+      ]
+    }
+  ],
+  "coverage_summary": {
+    "total_test_cases": 47,
+    "unique_test_case_ids": 47,
+    "unique_titles": 47,
+    "categories": {
+      "positive": 13,
+      "negative": 13,
+      "boundary": 9,
+      "integration": 10,
+      "end_to_end": 2
+    },
+    "priorities": {
+      "Critical": 9,
+      "High": 23,
+      "Medium": 14,
+      "Low": 1
+    },
+    "module_category_matrix": {
+      "AUTH": {
+        "positive": 1,
+        "negative": 4,
+        "boundary": 2,
+        "integration": 2,
+        "end_to_end": 0
+      },
+      "INV": {
+        "positive": 2,
+        "negative": 1,
+        "boundary": 1,
+        "integration": 1,
+        "end_to_end": 0
+      },
+      "SORT": {
+        "positive": 4,
+        "negative": 1,
+        "boundary": 1,
+        "integration": 1,
+        "end_to_end": 0
+      },
+      "CART": {
+        "positive": 2,
+        "negative": 1,
+        "boundary": 1,
+        "integration": 1,
+        "end_to_end": 0
+      },
+      "CHK": {
+        "positive": 1,
+        "negative": 3,
+        "boundary": 1,
+        "integration": 2,
+        "end_to_end": 0
+      },
+      "OVR": {
+        "positive": 1,
+        "negative": 1,
+        "boundary": 1,
+        "integration": 1,
+        "end_to_end": 0
+      },
+      "CMP": {
+        "positive": 1,
+        "negative": 1,
+        "boundary": 1,
+        "integration": 1,
+        "end_to_end": 0
+      },
+      "LOGOUT": {
+        "positive": 1,
+        "negative": 1,
+        "boundary": 1,
+        "integration": 1,
+        "end_to_end": 0
+      }
+    },
+    "e2e_module_coverage": {
+      "AUTH": 2,
+      "INV": 2,
+      "SORT": 1,
+      "CART": 2,
+      "CHK": 2,
+      "OVR": 2,
+      "CMP": 2,
+      "LOGOUT": 2
+    },
+    "requirements_total": 29,
+    "requirements_covered": 29,
+    "recorded_flow_steps_referenced": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "recorded_flow_steps_not_referenced": []
+  },
+  "requirement_traceability": [
+    {
+      "requirement_id": "REQ-AUTH-01",
+      "module_code": "AUTH",
+      "text": "Valid credentials log the user in and open the inventory.",
+      "test_case_ids": [
+        "TC-AUTH-POS-001",
+        "TC-AUTH-BND-002",
+        "TC-AUTH-INT-001",
+        "TC-LOGOUT-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AUTH-02",
+      "module_code": "AUTH",
+      "text": "Invalid username/password combinations are rejected with an error.",
+      "test_case_ids": [
+        "TC-AUTH-NEG-003",
+        "TC-AUTH-BND-001",
+        "TC-AUTH-BND-002",
+        "TC-AUTH-INT-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AUTH-03",
+      "module_code": "AUTH",
+      "text": "Empty username and/or password fields are rejected with the correct required-field message.",
+      "test_case_ids": [
+        "TC-AUTH-NEG-001",
+        "TC-AUTH-NEG-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-AUTH-04",
+      "module_code": "AUTH",
+      "text": "Locked-out user cannot log in and sees the locked-out error.",
+      "test_case_ids": [
+        "TC-AUTH-NEG-004"
+      ]
+    },
+    {
+      "requirement_id": "REQ-INV-01",
+      "module_code": "INV",
+      "text": "Inventory displays each product's name, description, price, and image.",
+      "test_case_ids": [
+        "TC-INV-POS-001",
+        "TC-INV-POS-002",
+        "TC-INV-BND-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-INV-02",
+      "module_code": "INV",
+      "text": "All six SauceDemo products are present and render completely.",
+      "test_case_ids": [
+        "TC-AUTH-POS-001",
+        "TC-AUTH-INT-001",
+        "TC-INV-POS-001",
+        "TC-INV-BND-001",
+        "TC-E2E-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-INV-03",
+      "module_code": "INV",
+      "text": "Product details can be opened and Back to products returns to inventory; unknown product ID shows ITEM NOT FOUND.",
+      "test_case_ids": [
+        "TC-INV-POS-002",
+        "TC-INV-NEG-001",
+        "TC-INV-INT-001",
+        "TC-E2E-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-SORT-01",
+      "module_code": "SORT",
+      "text": "Name (A to Z) sorts all products ascending by name.",
+      "test_case_ids": [
+        "TC-SORT-POS-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-SORT-02",
+      "module_code": "SORT",
+      "text": "Name (Z to A) sorts all products descending by name.",
+      "test_case_ids": [
+        "TC-SORT-POS-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-SORT-03",
+      "module_code": "SORT",
+      "text": "Price (low to high) sorts all products by non-decreasing price.",
+      "test_case_ids": [
+        "TC-SORT-POS-003",
+        "TC-SORT-NEG-001",
+        "TC-SORT-BND-001",
+        "TC-SORT-INT-001",
+        "TC-E2E-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-SORT-04",
+      "module_code": "SORT",
+      "text": "Price (high to low) sorts all products by non-increasing price.",
+      "test_case_ids": [
+        "TC-SORT-POS-004",
+        "TC-SORT-BND-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CART-01",
+      "module_code": "CART",
+      "text": "Adding multiple products updates cart count/badge and cart contents.",
+      "test_case_ids": [
+        "TC-INV-INT-001",
+        "TC-SORT-INT-001",
+        "TC-CART-POS-001",
+        "TC-CART-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CART-02",
+      "module_code": "CART",
+      "text": "Cart lines show correct product details, quantity 1, and prices.",
+      "test_case_ids": [
+        "TC-SORT-INT-001",
+        "TC-CART-POS-001",
+        "TC-CART-INT-001",
+        "TC-E2E-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CART-03",
+      "module_code": "CART",
+      "text": "Removing products updates badge and cart lines, including empty-cart edge case and persistence.",
+      "test_case_ids": [
+        "TC-CART-POS-002",
+        "TC-CART-NEG-001",
+        "TC-CART-BND-001",
+        "TC-OVR-INT-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CART-04",
+      "module_code": "CART",
+      "text": "Inventory and cart navigation works and preserves cart state.",
+      "test_case_ids": [
+        "TC-CART-INT-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CHK-01",
+      "module_code": "CHK",
+      "text": "Checkout information requires First Name, Last Name, and Zip/Postal Code.",
+      "test_case_ids": [
+        "TC-CHK-POS-001",
+        "TC-CHK-NEG-001",
+        "TC-CHK-NEG-002",
+        "TC-CHK-NEG-003",
+        "TC-CHK-BND-001",
+        "TC-CHK-INT-002",
+        "TC-E2E-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CHK-02",
+      "module_code": "CHK",
+      "text": "Empty mandatory fields show the corresponding required-field error.",
+      "test_case_ids": [
+        "TC-CHK-NEG-001",
+        "TC-CHK-NEG-002",
+        "TC-CHK-NEG-003"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CHK-03",
+      "module_code": "CHK",
+      "text": "Cancelling checkout abandons order placement without corrupting cart state.",
+      "test_case_ids": [
+        "TC-CHK-INT-001",
+        "TC-CMP-NEG-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CHK-04",
+      "module_code": "CHK",
+      "text": "Valid customer information continues to Order Overview.",
+      "test_case_ids": [
+        "TC-CHK-POS-001",
+        "TC-CHK-BND-001",
+        "TC-CHK-INT-002",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-OVR-01",
+      "module_code": "OVR",
+      "text": "Order overview lists the selected products and quantities.",
+      "test_case_ids": [
+        "TC-OVR-POS-001",
+        "TC-OVR-BND-001",
+        "TC-OVR-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-OVR-02",
+      "module_code": "OVR",
+      "text": "Order overview displays correct item total, tax, and total.",
+      "test_case_ids": [
+        "TC-OVR-POS-001",
+        "TC-OVR-BND-001",
+        "TC-OVR-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-OVR-03",
+      "module_code": "OVR",
+      "text": "Order overview is a read-only summary with Cancel and Finish actions.",
+      "test_case_ids": [
+        "TC-OVR-POS-001",
+        "TC-OVR-NEG-001",
+        "TC-CMP-NEG-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CMP-01",
+      "module_code": "CMP",
+      "text": "Finish completes the purchase and shows confirmation content.",
+      "test_case_ids": [
+        "TC-CMP-POS-001",
+        "TC-CMP-BND-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CMP-02",
+      "module_code": "CMP",
+      "text": "Back to products/home returns to inventory.",
+      "test_case_ids": [
+        "TC-CMP-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CMP-03",
+      "module_code": "CMP",
+      "text": "Cart is cleared after purchase completion.",
+      "test_case_ids": [
+        "TC-CMP-POS-001",
+        "TC-CMP-BND-001",
+        "TC-CMP-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-LOGOUT-01",
+      "module_code": "LOGOUT",
+      "text": "Logout from the menu ends the session and returns to the login page.",
+      "test_case_ids": [
+        "TC-LOGOUT-POS-001",
+        "TC-LOGOUT-BND-001",
+        "TC-LOGOUT-INT-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-LOGOUT-02",
+      "module_code": "LOGOUT",
+      "text": "Protected pages are inaccessible after logout and redirect to login with an error.",
+      "test_case_ids": [
+        "TC-AUTH-INT-002",
+        "TC-LOGOUT-NEG-001",
+        "TC-LOGOUT-BND-001",
+        "TC-E2E-001",
+        "TC-E2E-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CROSS-01",
+      "module_code": "E2E",
+      "text": "Complete happy-path journey from login through order confirmation, Back to products, and logout works across all modules.",
+      "test_case_ids": [
+        "TC-E2E-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-CROSS-02",
+      "module_code": "E2E",
+      "text": "Cart modification, checkout cancellation/resume, completion, and logout journey preserves correct state until order placement.",
+      "test_case_ids": [
+        "TC-E2E-002"
+      ]
+    }
+  ]
+}

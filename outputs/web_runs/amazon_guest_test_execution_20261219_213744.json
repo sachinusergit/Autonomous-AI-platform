@@ -1,0 +1,246 @@
+{
+  "flow": "amazon",
+  "requirement_file": "outputs/requirements/amazon_requirement.md",
+  "design_file": "outputs/web_designs/amazon_guest_test_design.json",
+  "executed_at": "2026-12-19T21:37:44.858834+00:00",
+  "completed_at": "2026-12-19T21:41:07.355501+00:00",
+  "browser": "headed Chromium, one browser process, fresh context per executed case",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "summary": {
+    "total": 17,
+    "counts": {
+      "Passed": 14,
+      "Blocked": 3
+    }
+  },
+  "results": [
+    {
+      "case_id": "TC-AMZ-001",
+      "title": "Open All Categories menu from homepage",
+      "status": "Passed",
+      "duration_ms": 7368,
+      "evidence": {
+        "menu_visible": true,
+        "tv_button_visible": true,
+        "url_path": "/"
+      }
+    },
+    {
+      "case_id": "TC-AMZ-002",
+      "title": "Expand TV, Appliances, Electronics submenu without leaving homepage",
+      "status": "Passed",
+      "duration_ms": 10465,
+      "evidence": {
+        "headphones_link_visible": true,
+        "url_path": "/"
+      }
+    },
+    {
+      "case_id": "TC-AMZ-003",
+      "title": "Navigate to Headphones landing page from category menu",
+      "status": "Passed",
+      "duration_ms": 17456,
+      "evidence": {
+        "url_path": "/gp/browse.html",
+        "node": [
+          "1388921031"
+        ],
+        "title": "Earphones: Buy Headphones Online with Up to 60% OFF"
+      }
+    },
+    {
+      "case_id": "TC-AMZ-004",
+      "title": "Navigate to Mobiles & Accessories category from top navigation",
+      "status": "Passed",
+      "duration_ms": 14508,
+      "evidence": {
+        "url_path": "/b/",
+        "node": [
+          "1389401031"
+        ],
+        "title": "Buy Mobile Phones Online at Best Prices — Amazon.in Great Indian Summer Sale 2026"
+      }
+    },
+    {
+      "case_id": "TC-AMZ-005",
+      "title": "Apply ₹10,000 - ₹20,000 price filter and reach refined results",
+      "status": "Passed",
+      "duration_ms": 19287,
+      "evidence": {
+        "url_path": "/s",
+        "rh": "n:1389401031,p_36:1000000-2000000",
+        "result_cards": 24,
+        "title": "Amazon.in"
+      }
+    },
+    {
+      "case_id": "TC-AMZ-006",
+      "title": "Open recorded UNIQSHINE product page via canonical ASIN URL",
+      "status": "Passed",
+      "duration_ms": 13707,
+      "evidence": {
+        "url_path": "/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa",
+        "title": "UNIQSHINE Phone Case for Samsung Galaxy Z Fold 8 with Wireless Charging | Minimalist Bezel Less with 360° Magnetic Ring Kickstand (Kevlar -Silver- Black, Z-Fold 8) : Amazon.in: Electronics",
+        "quantity_trigger_visible": true,
+        "buy_now_visible": true
+      }
+    },
+    {
+      "case_id": "TC-AMZ-007",
+      "title": "Open quantity dropdown and expose option 4",
+      "status": "Passed",
+      "duration_ms": 14179,
+      "evidence": {
+        "option4_visible": true,
+        "option4_text": "4",
+        "summary": "Quantity:1"
+      }
+    },
+    {
+      "case_id": "TC-AMZ-008",
+      "title": "Select quantity 4 and verify UI and native control state",
+      "status": "Passed",
+      "duration_ms": 14607,
+      "evidence": {
+        "native_quantity_value": "4",
+        "summary": "Quantity:4",
+        "url_unchanged": true
+      }
+    },
+    {
+      "case_id": "TC-AMZ-009",
+      "title": "Quantity default is 1 and selectable range is 1 through 30",
+      "status": "Passed",
+      "duration_ms": 13506,
+      "evidence": {
+        "default_quantity": "1",
+        "summary": "Quantity:1",
+        "option_count": 30,
+        "options_first": "1",
+        "options_last": "30",
+        "options_contiguous_1_to_30": true
+      }
+    },
+    {
+      "case_id": "TC-AMZ-010",
+      "title": "Expand Materials & Care to reveal product material details",
+      "status": "Passed",
+      "duration_ms": 13459,
+      "evidence": {
+        "aria_expanded_before": "false",
+        "aria_expanded_after": "true",
+        "content_visible": true,
+        "matched_tokens": [
+          "Enclosure Material",
+          "Leather",
+          "Product Finish Type",
+          "Metallic"
+        ]
+      }
+    },
+    {
+      "case_id": "TC-AMZ-011",
+      "title": "Expand Style to reveal color detail",
+      "status": "Passed",
+      "duration_ms": 15425,
+      "evidence": {
+        "aria_expanded_before": "false",
+        "aria_expanded_after": "true",
+        "content_visible": true,
+        "matched_tokens": [
+          "Color",
+          "Kevlar -Silver- Black"
+        ]
+      }
+    },
+    {
+      "case_id": "TC-AMZ-012",
+      "title": "Expand Features & Specs to reveal compatibility and resistance details",
+      "status": "Passed",
+      "duration_ms": 15591,
+      "evidence": {
+        "aria_expanded_before": "false",
+        "aria_expanded_after": "true",
+        "content_visible": true,
+        "matched_tokens": [
+          "Compatible Phone Models",
+          "Samsung Galaxy Z-Fold 8",
+          "Water Resistance Level",
+          "Not Water Resistant"
+        ]
+      }
+    },
+    {
+      "case_id": "TC-AMZ-013",
+      "title": "Guest Buy Now redirects to Sign in with buy-now context preserved",
+      "status": "Passed",
+      "duration_ms": 17543,
+      "evidence": {
+        "final_path": "/ap/signin",
+        "title": "Sign in",
+        "checks": {
+          "path_is_signin": true,
+          "title_is_sign_in": true,
+          "body_has_signin_or_create": true,
+          "body_has_mobile_or_email": true,
+          "return_path_is_buynow": true,
+          "return_ASIN": "B0HT5ZGP8X",
+          "return_quantity": "4",
+          "return_isBuyNow": "1",
+          "return_item_asin": "B0HT5ZGP8X",
+          "return_item_quantity": "4"
+        },
+        "no_order_confirmation_observed": true
+      }
+    },
+    {
+      "case_id": "TC-AMZ-014",
+      "title": "Recorded 12-step Amazon flow replays end-to-end in one headed session",
+      "status": "Passed",
+      "duration_ms": 0,
+      "evidence": {
+        "replay_file": "outputs/web_runs/amazon_20261219_212806_e0b556.json",
+        "success": true,
+        "steps_total": 12,
+        "steps_passed": 12,
+        "duration_ms": 33443,
+        "final_path": "/ap/signin",
+        "final_title": "Sign in"
+      },
+      "execution_source": "existing headed platform replay"
+    },
+    {
+      "case_id": "TC-AMZ-015",
+      "title": "Continue after sign-in to buy-now checkout",
+      "status": "Blocked",
+      "duration_ms": 0,
+      "evidence": {
+        "blocker": "Blocked: requires dedicated Amazon test account credentials and OTP/2FA; post-login behavior not observed."
+      },
+      "design_only": true
+    },
+    {
+      "case_id": "TC-AMZ-016",
+      "title": "Complete checkout and reach order confirmation",
+      "status": "Blocked",
+      "duration_ms": 0,
+      "evidence": {
+        "blocker": "Blocked: depends on TC-AMZ-015 plus saved address/payment; checkout/order confirmation not observed."
+      },
+      "design_only": true
+    },
+    {
+      "case_id": "TC-AMZ-017",
+      "title": "Reject invalid sign-in credentials with a visible validation message",
+      "status": "Blocked",
+      "duration_ms": 0,
+      "evidence": {
+        "blocker": "Blocked/Not run: requires dedicated test identity; exact sign-in validation message unobserved."
+      },
+      "design_only": true
+    }
+  ]
+}

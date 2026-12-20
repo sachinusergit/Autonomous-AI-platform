@@ -1,0 +1,31 @@
+{
+  "flow_name": "amazon",
+  "success": false,
+  "started_at": "2026-12-19T21:03:34.888410Z",
+  "completed_at": "2026-12-19T21:04:01.733455Z",
+  "duration_ms": 26844,
+  "steps": [
+    {
+      "step_id": 1,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 3919,
+      "page_url": "https://www.amazon.in/",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 2,
+      "action": "click",
+      "status": "failed",
+      "duration_ms": 17452,
+      "page_url": "https://www.amazon.in/",
+      "error": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"TV, Appliances, Electronics\", exact=True) to be visible\n",
+      "screenshot": "outputs\\screenshots\\amazon_step2_20261219_210358.png"
+    }
+  ],
+  "final_url": "https://www.amazon.in/",
+  "final_title": "Online Shopping site in India: Shop Online for Mobiles, Books, Watches, Shoes and More - Amazon.in",
+  "error": "Step 2 (click) failed: Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"TV, Appliances, Electronics\", exact=True) to be visible\n",
+  "screenshot": "outputs\\screenshots\\amazon_step2_20261219_210358.png"
+}

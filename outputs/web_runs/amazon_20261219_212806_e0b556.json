@@ -1,0 +1,121 @@
+{
+  "flow_name": "amazon",
+  "success": true,
+  "started_at": "2026-12-19T21:28:06.800621Z",
+  "completed_at": "2026-12-19T21:28:40.243941Z",
+  "duration_ms": 33443,
+  "steps": [
+    {
+      "step_id": 1,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 2348,
+      "page_url": "https://www.amazon.in/",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 2,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 4449,
+      "page_url": "https://www.amazon.in/",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 3,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 1413,
+      "page_url": "https://www.amazon.in/gp/browse.html?node=1388921031&ref_=nav_em_sbc_tvelec_headphones_0_2_9_4",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 4,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 2337,
+      "page_url": "https://www.amazon.in/b/?_encoding=UTF8&node=1389401031&ref_=sv_top_elec_mega_1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 5,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 1234,
+      "page_url": "https://www.amazon.in/s?rh=n%3A1389401031%2Cp_36%3A1000000-2000000&dc&qid=1797715706&rnid=1318502031&ref=sr_nr_p_36_3",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 6,
+      "action": "navigate",
+      "status": "passed",
+      "duration_ms": 5033,
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa?th=1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 7,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 1295,
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa?th=1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 8,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 648,
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa?th=1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 9,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 1286,
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa?th=1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 10,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 962,
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa?th=1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 11,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 286,
+      "page_url": "https://www.amazon.in/UNIQSHINE-Wireless-Charging-Minimalist-Kickstand/dp/B0HT5ZGP8X/ref=sr_1_1_sspa?th=1",
+      "error": null,
+      "screenshot": null
+    },
+    {
+      "step_id": 12,
+      "action": "click",
+      "status": "passed",
+      "duration_ms": 1171,
+      "page_url": "https://www.amazon.in/ap/signin",
+      "error": null,
+      "screenshot": null
+    }
+  ],
+  "final_url": "https://www.amazon.in/ap/signin",
+  "final_title": "Sign in",
+  "error": null,
+  "screenshot": null
+}

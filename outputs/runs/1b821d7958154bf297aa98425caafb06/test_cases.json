@@ -1,0 +1,144 @@
+{
+  "run_id": "1b821d7958154bf297aa98425caafb06",
+  "feature": "login",
+  "status": "completed",
+  "model_name": "qwen2.5-coder:3b",
+  "generated_at": "2026-12-19T18:53:10.478276+00:00",
+  "counts": {
+    "positive": 1,
+    "negative": 1,
+    "boundary": 1,
+    "security": 1,
+    "edge_case": 1,
+    "total": 5
+  },
+  "categories": {
+    "positive": [
+      {
+        "id": "TC_POSITIVE_001",
+        "title": "Verify User can log in using valid email and password",
+        "type": "positive",
+        "priority": "High",
+        "preconditions": [
+          "User has an active account with valid email and password"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter a valid email address",
+          "Enter a valid password"
+        ],
+        "test_data": {
+          "email": "test@example.com",
+          "password": "ValidPassword123"
+        },
+        "expected_result": "User is logged in successfully and can access the system",
+        "requirement_ids": [
+          "REQ_001",
+          "REQ_002",
+          "REQ_003"
+        ],
+        "assumptions": []
+      }
+    ],
+    "negative": [
+      {
+        "id": "TC_NEGATIVE_001",
+        "title": "Verify User cannot log in with an invalid email format",
+        "type": "negative",
+        "priority": "High",
+        "preconditions": [
+          "A user account exists with a valid email and password"
+        ],
+        "steps": [
+          "Attempt to log in using an email with an invalid format",
+          "Enter the email in the login form",
+          "Submit the login form"
+        ],
+        "test_data": {
+          "email": "invalid-email.com",
+          "password": "validpassword"
+        },
+        "expected_result": "The system should reject the login attempt and display an error message indicating an invalid email format",
+        "requirement_ids": [
+          "REQ_002"
+        ],
+        "assumptions": []
+      }
+    ],
+    "boundary": [
+      {
+        "id": "TC_BOUNDARY_001",
+        "title": "Verify User can log in using their email and password",
+        "type": "boundary",
+        "priority": "High",
+        "preconditions": [
+          "User has an account with valid email and password"
+        ],
+        "steps": [
+          "Attempt to log in with a valid email and password",
+          "Verify that the system authenticates the user and allows them to access the system",
+          "Verify that the system displays a confirmation message indicating successful login"
+        ],
+        "test_data": {},
+        "expected_result": "User is logged in and system displays confirmation message",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      }
+    ],
+    "security": [
+      {
+        "id": "TC_SECURITY_001",
+        "title": "Verify Authentication Bypass via SQL Injection",
+        "type": "security",
+        "priority": "High",
+        "preconditions": [
+          "A user has access to the login page"
+        ],
+        "steps": [
+          "Navigate to the login page",
+          "Enter a valid email address",
+          "Enter a password that contains a SQL injection payload (e.g., ' OR '1'='1')"
+        ],
+        "test_data": {
+          "password": "' OR '1'='1'"
+        },
+        "expected_result": "The system should not authenticate the user and display an error message indicating a failed login attempt.",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": [
+          "The system does not properly sanitize user input"
+        ]
+      }
+    ],
+    "edge_case": [
+      {
+        "id": "TC_EDGE_001",
+        "title": "Verify User can log in using an email with a period in the domain part",
+        "type": "edge_case",
+        "priority": "High",
+        "preconditions": [
+          "User has an account with an email containing a period in the domain part"
+        ],
+        "steps": [
+          "Attempt to log in using the email with a period in the domain part",
+          "Enter the correct password",
+          "Submit the login form"
+        ],
+        "test_data": {
+          "Email": "user.name@domain.example.com",
+          "Password": "correctpassword"
+        },
+        "expected_result": "User is logged in successfully",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": [
+          "The system correctly handles emails with periods in the domain part"
+        ]
+      }
+    ]
+  }
+}

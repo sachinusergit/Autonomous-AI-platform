@@ -1,0 +1,140 @@
+{
+  "run_id": "c3e2253116624ca0a5c478b380fd15d3",
+  "feature": "login",
+  "status": "completed",
+  "model_name": "qwen2.5-coder:3b",
+  "generated_at": "2026-12-19T18:46:33.387888+00:00",
+  "counts": {
+    "positive": 1,
+    "negative": 1,
+    "boundary": 1,
+    "security": 1,
+    "edge_case": 1,
+    "total": 5
+  },
+  "categories": {
+    "positive": [
+      {
+        "id": "TC_POSITIVE_001",
+        "title": "Verify User can log in with valid email and password",
+        "type": "positive",
+        "priority": "High",
+        "preconditions": [
+          "User has an active account with valid email and password"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter a valid email address",
+          "Enter a valid password"
+        ],
+        "test_data": {
+          "email": "test@example.com",
+          "password": "ValidPassword123"
+        },
+        "expected_result": "User is logged in successfully and can access the system",
+        "requirement_ids": [
+          "REQ_001",
+          "REQ_002",
+          "REQ_003"
+        ],
+        "assumptions": []
+      }
+    ],
+    "negative": [
+      {
+        "id": "TC_NEGATIVE_001",
+        "title": "Verify Incorrect Password Rejection",
+        "type": "negative",
+        "priority": "High",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Attempt to log in with a valid email and an incorrect password",
+          "Observe the system's response",
+          "Verify that the login attempt is rejected and an error message is displayed"
+        ],
+        "test_data": {
+          "email": "valid@example.com",
+          "password": "wrongpassword"
+        },
+        "expected_result": "The system should reject the login attempt and display an error message indicating the incorrect password.",
+        "requirement_ids": [
+          "REQ_003"
+        ],
+        "assumptions": []
+      }
+    ],
+    "boundary": [
+      {
+        "id": "TC_BOUNDARY_001",
+        "title": "Verify that the system rejects an empty email field when logging in",
+        "type": "boundary",
+        "priority": "High",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "steps": [
+          "Click on the login button",
+          "Enter an empty email field",
+          "Enter a valid password"
+        ],
+        "test_data": {
+          "email": ""
+        },
+        "expected_result": "The system should display an error message indicating that the email field is required.",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      }
+    ],
+    "security": [
+      {
+        "id": "TC_SECURITY_001",
+        "title": "Verify Authentication: Attempt to log in with a known user's email and a password that is not the correct one",
+        "type": "security",
+        "priority": "High",
+        "preconditions": [
+          "A valid user account exists with a known email and password"
+        ],
+        "steps": [
+          "Attempt to log in using the known email and an incorrect password",
+          "Observe the system's response to the login attempt",
+          "Verify that the system rejects the login attempt and displays an error message indicating the incorrect password"
+        ],
+        "test_data": {
+          "email": "user@example.com",
+          "password": "wrongpassword"
+        },
+        "expected_result": "The system should reject the login attempt and display an error message indicating the incorrect password",
+        "requirement_ids": [
+          "REQ_003"
+        ],
+        "assumptions": []
+      }
+    ],
+    "edge_case": [
+      {
+        "id": "TC_EDGE_001",
+        "title": "Verify User Login with Empty Email Field",
+        "type": "edge_case",
+        "priority": "High",
+        "preconditions": [
+          "User is logged out"
+        ],
+        "steps": [
+          "Open the login page",
+          "Enter an empty email field",
+          "Click the login button"
+        ],
+        "test_data": {},
+        "expected_result": "The system should display an error message indicating that the email field is required.",
+        "requirement_ids": [
+          "REQ_001"
+        ],
+        "assumptions": []
+      }
+    ]
+  }
+}
